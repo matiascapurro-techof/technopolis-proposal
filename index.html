@@ -1,0 +1,5338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Transformation Program — Topo × Technopolis</title>
+<meta name="description" content="A four-week AI mentorship program for Technopolis Group, Brussels. By Topo." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOPO × TECHNOPOLIS — Presentation v2
+   Light primary + Dark "model" zone + horizontal scroll-jack
+   ============================================================ */
+
+:root {
+  /* Light (default for the deck) */
+  --bg:        #FAFAF8;
+  --bg-2:      #F0EDE8;
+  --bg-3:      #E5E1DB;
+  --bg-warm:   #F5EFE6;
+
+  --text:      #1e1e1e;
+  --text-2:    #4a4540;
+  --text-3:    #6B6660;
+
+  --accent:        #CC7C5E;
+  --accent-dim:    rgba(204, 124, 94, 0.12);
+  --accent-deep:   #A85B3F;
+
+  --border:    rgba(30, 30, 30, 0.08);
+  --border-2:  rgba(30, 30, 30, 0.15);
+  --border-3:  rgba(30, 30, 30, 0.28);
+
+  /* Dark — only for "the model" zone (slides 7-11) */
+  --d-bg:        #1e1e1e;
+  --d-bg-2:      #292929;
+  --d-bg-3:      #343434;
+  --d-text:      #F5F3F0;
+  --d-text-2:    #A39E97;
+  --d-text-3:    #6B6660;
+  --d-border:    rgba(245, 243, 240, 0.10);
+  --d-border-2:  rgba(245, 243, 240, 0.18);
+
+  --f-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --f-body:    "IBM Plex Sans", system-ui, sans-serif;
+  --f-mono:    "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --ease:      cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter:    clamp(20px, 5vw, 80px);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--f-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  cursor: none;
+}
+.slide:not(.curriculum) {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+/* Horizontal zone is internally scroll-jacked — don't force-snap to its container; instead use 5 internal snap stops (added in HTML) so each h-slide gets its own snap point. */
+.horizontal-wrap { scroll-snap-align: none; position: relative; }
+.h-snap {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  pointer-events: none;
+}
+.h-snap:nth-of-type(1) { top: 0; }
+.h-snap:nth-of-type(2) { top: 100vh; }
+.h-snap:nth-of-type(3) { top: 200vh; }
+.h-snap:nth-of-type(4) { top: 300vh; }
+.h-snap:nth-of-type(5) { top: 400vh; }
+
+/* Curriculum section — free vertical scroll between hwrap1 and hwrap2 */
+.curriculum {
+  background: var(--d-bg);
+  color: var(--d-text);
+  padding: clamp(100px, 14vh, 180px) var(--gutter) 40px;
+}
+.curriculum__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.curriculum__header {
+  text-align: center;
+  margin-bottom: clamp(80px, 10vh, 140px);
+  padding-bottom: 60px;
+  border-bottom: 1px solid var(--d-border-2);
+}
+.curriculum__pretitle {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+}
+.curriculum__title {
+  font-family: var(--f-display);
+  font-size: clamp(56px, 7vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+  color: var(--d-text);
+  margin-bottom: 28px;
+}
+.curriculum__title em { color: var(--accent); font-style: normal; }
+.curriculum__sub {
+  font-family: var(--f-display);
+  font-size: clamp(18px, 1.6vw, 22px);
+  color: var(--d-text-2);
+  max-width: 50ch;
+  margin: 0 auto;
+  font-style: italic;
+}
+
+.class-block {
+  display: grid;
+  grid-template-columns: 1fr 2.1fr;
+  gap: clamp(40px, 5vw, 90px);
+  padding: clamp(60px, 8vh, 110px) 0;
+  border-top: 1px solid var(--d-border);
+  position: relative;
+}
+.class-block:first-of-type {
+  border-top: none;
+  padding-top: 20px;
+}
+.class-block__index {
+  position: sticky;
+  top: 140px;
+  align-self: start;
+  padding-top: 6px;
+}
+.class-week-eyebrow {
+  font-family: var(--f-display);
+  font-size: clamp(20px, 2vw, 28px);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--d-text-2);
+  display: block;
+  margin-bottom: -8px;
+  letter-spacing: -0.015em;
+}
+.class-week-num {
+  font-family: var(--f-display);
+  font-size: clamp(96px, 12vw, 168px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  color: var(--accent);
+  display: block;
+  font-weight: 400;
+}
+.class-week-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--d-text-3);
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--d-border-2);
+  display: block;
+  max-width: 200px;
+}
+.class-block__name {
+  font-family: var(--f-display);
+  font-size: clamp(28px, 3.2vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--d-text);
+  margin-bottom: 22px;
+  font-weight: 500;
+}
+.class-block__intro {
+  font-family: var(--f-display);
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.5;
+  color: var(--d-text-2);
+  margin-bottom: 44px;
+  max-width: 56ch;
+  font-style: italic;
+}
+.class-block__topics {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--d-border);
+  counter-reset: topics;
+}
+.class-block__topics li {
+  padding: 22px 0 22px 56px;
+  border-bottom: 1px solid var(--d-border);
+  position: relative;
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--d-text-2);
+  counter-increment: topics;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease);
+}
+.class-block__topics li:hover {
+  background: rgba(204,124,94,0.04);
+  color: var(--d-text);
+}
+.class-block__topics li::before {
+  content: counter(topics, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 24px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+.class-block__topics li strong {
+  color: var(--d-text);
+  font-weight: 500;
+}
+
+.curriculum__cue {
+  margin-top: clamp(70px, 10vh, 130px);
+  padding-top: 30px;
+  border-top: 1px solid var(--d-border-2);
+  text-align: center;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.curriculum__cue .arrow-right {
+  display: inline-block;
+  animation: arrow-pulse 1.8s ease-in-out infinite;
+}
+
+.h-slide__cue {
+  margin-top: 38px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--d-text-3);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.h-slide__cue .arrow-down {
+  color: var(--accent);
+  animation: arrow-down-pulse 1.8s ease-in-out infinite;
+}
+@keyframes arrow-down-pulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* Disable scroll-snap inside curriculum — free scroll there */
+.curriculum { scroll-snap-align: none; }
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { background: none; border: none; cursor: none; color: inherit; font: inherit; }
+::selection { background: var(--accent); color: var(--bg); }
+
+/* Type scale */
+.t-xl { font-size: clamp(52px, 8.5vw, 132px); line-height: 0.92; letter-spacing: -0.035em; font-family: var(--f-display); font-weight: 400; }
+.t-lg { font-size: clamp(34px, 5.4vw, 80px); line-height: 1; letter-spacing: -0.03em; font-family: var(--f-display); font-weight: 400; }
+.t-md { font-size: clamp(20px, 2.4vw, 32px); line-height: 1.25; letter-spacing: -0.015em; font-family: var(--f-display); font-weight: 400; }
+.t-sm { font-size: clamp(16px, 1.5vw, 21px); line-height: 1.5; font-family: var(--f-body); }
+.accent { color: var(--accent); }
+.dim { color: var(--text-2); }
+em { font-style: normal; color: var(--accent); }
+
+/* ============================================================
+   Custom cursor
+   ============================================================ */
+.cursor-dot, .cursor-ring {
+  position: fixed; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+.cursor-dot {
+  width: 5px; height: 5px;
+  background: var(--text);
+}
+.cursor-ring {
+  width: 28px; height: 28px;
+  border: 1px solid var(--text);
+  opacity: 0.5;
+  transition: width 0.25s var(--ease), height 0.25s var(--ease), opacity 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+body.is-hovering .cursor-ring {
+  width: 52px; height: 52px;
+  border-color: var(--accent);
+  opacity: 0.9;
+}
+/* Dark zone cursor inverts */
+body.in-dark .cursor-dot { background: var(--d-text); }
+body.in-dark .cursor-ring { border-color: var(--d-text); }
+body.in-dark.is-hovering .cursor-ring { border-color: var(--accent); }
+
+@media (pointer: coarse) {
+  body, button { cursor: auto; }
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+/* ============================================================
+   Auth gate — restricted access overlay
+   ============================================================ */
+body.locked { overflow: hidden; }
+/* Pause every intro entrance animation while the auth gate is locked, so the
+   cinematic cascade plays in full once the user enters the key. */
+body.locked .s-intro__grid span,
+body.locked .s-intro__meta,
+body.locked .word,
+body.locked .caret,
+body.locked .typewriter::after,
+body.locked .s-intro__credits,
+body.locked .s-intro__credits::before,
+body.locked #loader .loader__square {
+  animation-play-state: paused !important;
+}
+
+.auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: #1E1E1E;
+  color: #F5F3F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px var(--gutter);
+  opacity: 1;
+  transition: opacity 0.7s var(--ease);
+}
+.auth-gate.unlocked { opacity: 0; pointer-events: none; }
+.auth-gate.shake .auth-gate__row { animation: gate-shake 0.45s ease-out; }
+@keyframes gate-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+#auth-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+.auth-gate__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.auth-gate__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 36px;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  animation: gate-fade-in 0.7s var(--ease) 0.15s forwards;
+}
+.auth-gate__logo {
+  display: flex;
+  gap: 10px;
+}
+.auth-gate__square {
+  width: 36px;
+  height: 36px;
+  border: 1.4px solid #F5F3F0;
+}
+.auth-gate__wordmark {
+  font-family: var(--f-display);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: #F5F3F0;
+}
+
+.auth-gate__rule {
+  width: 80px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0;
+  animation: gate-fade-in 0.5s var(--ease) 0.45s forwards;
+  margin-bottom: 36px;
+}
+
+.auth-gate__pretitle {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+  opacity: 0;
+  animation: gate-fade-up 0.6s var(--ease) 0.55s forwards;
+}
+.auth-gate__title {
+  font-family: var(--f-display);
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #F5F3F0;
+  margin: 0 0 18px;
+  opacity: 0;
+  animation: gate-fade-up 0.8s var(--ease) 0.7s forwards;
+}
+.auth-gate__title em { color: var(--accent); font-style: normal; }
+.auth-gate__sub {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 16px;
+  color: #A39E97;
+  margin-bottom: 50px;
+  opacity: 0;
+  animation: gate-fade-up 0.8s var(--ease) 0.9s forwards;
+}
+
+.auth-gate__form {
+  width: 100%;
+  max-width: 460px;
+  opacity: 0;
+  animation: gate-fade-up 0.8s var(--ease) 1.1s forwards;
+}
+.auth-gate__label {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #6B6660;
+  margin-bottom: 14px;
+  text-align: left;
+}
+.auth-gate__row {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+.auth-gate__input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(245,243,240,0.20);
+  color: #F5F3F0;
+  font-family: var(--f-mono);
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  padding: 14px 4px;
+  outline: none;
+  transition: border-color 0.3s var(--ease);
+  caret-color: var(--accent);
+}
+.auth-gate__input:focus { border-bottom-color: var(--accent); }
+.auth-gate__btn {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  padding: 0 24px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.auth-gate__btn:hover {
+  background: var(--accent);
+  color: #1E1E1E;
+}
+.auth-gate__btn-arrow {
+  font-size: 13px;
+  transition: transform 0.25s var(--ease);
+}
+.auth-gate__btn:hover .auth-gate__btn-arrow { transform: translateX(3px); }
+
+.auth-gate__error {
+  margin-top: 14px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  min-height: 1em;
+  text-align: left;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+.auth-gate__error.visible { opacity: 1; }
+
+.auth-gate__footer {
+  margin-top: 60px;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #6B6660;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  animation: gate-fade-in 0.8s var(--ease) 1.4s forwards;
+}
+.auth-gate__footer a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.2s var(--ease);
+}
+.auth-gate__footer a:hover { opacity: 0.7; }
+
+@keyframes gate-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes gate-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .auth-gate__row { flex-direction: column; }
+  .auth-gate__btn { padding: 14px; justify-content: center; }
+}
+
+/* ============================================================
+   Loader
+   ============================================================ */
+.loader {
+  position: fixed; inset: 0;
+  background: #1A1A1A;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 22px;
+  transition: opacity 0.7s var(--ease), visibility 0.7s var(--ease);
+}
+.loader.done { opacity: 0; visibility: hidden; }
+.loader__logo { display: flex; gap: 6px; }
+.loader__square {
+  width: 24px; height: 24px;
+  border: 1px solid #F5F3F0;
+  animation: loader-pulse 1.4s ease-in-out infinite;
+}
+.loader__square:nth-child(1) { animation-delay: 0s; }
+.loader__square:nth-child(2) { animation-delay: 0.12s; }
+.loader__square:nth-child(3) { animation-delay: 0.24s; }
+.loader__square:nth-child(4) { animation-delay: 0.36s; }
+.loader__text {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.34em;
+  color: #A39E97;
+  text-transform: uppercase;
+}
+.loader__text::after {
+  content: "";
+  display: inline-block;
+  width: 1.5ch;
+  text-align: left;
+  animation: loader-dots 1.4s steps(4, end) infinite;
+}
+@keyframes loader-dots {
+  0%   { content: ""; }
+  25%  { content: "."; }
+  50%  { content: ".."; }
+  75%  { content: "..."; }
+  100% { content: ""; }
+}
+@keyframes loader-pulse {
+  0%, 100% { background: transparent; }
+  50% { background: var(--accent); border-color: var(--accent); }
+}
+
+/* ============================================================
+   Logo + Nav
+   ============================================================ */
+.logo { display: inline-flex; align-items: center; gap: 16px; }
+.logo__squares { display: flex; gap: 4px; }
+.logo__square { width: 16px; height: 16px; border: 1px solid var(--text); }
+.logo__text {
+  font-family: var(--f-display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+body.in-dark .logo__square { border-color: var(--d-text); }
+body.in-dark .logo__text { color: var(--d-text); }
+
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 18px clamp(20px, 4vw, 48px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  transition: color 0.4s var(--ease);
+  pointer-events: none;
+}
+.nav a, .nav button { pointer-events: auto; }
+body.in-dark .nav { color: var(--d-text-2); }
+.nav__meta {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  opacity: 1;
+  transition: opacity 0.5s var(--ease);
+}
+body.on-intro .nav__meta { opacity: 0; pointer-events: none; }
+/* Hide the slide counter while inside bridge zones (curriculums, synthesis, recap spacers)
+   where its value would be ambiguous during scroll transitions. */
+body.in-bridge #nav-progress { display: none; }
+.nav__progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: var(--accent);
+  z-index: 101;
+  width: 0;
+  transition: width 0.2s linear;
+}
+
+/* ============================================================
+   Slide base
+   ============================================================ */
+.slide {
+  min-height: 100vh;
+  width: 100%;
+  padding: 120px var(--gutter) 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.slide--top { justify-content: flex-start; padding-top: 130px; }
+.slide__inner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Section header */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: clamp(40px, 5vw, 70px);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.section-header__num { color: var(--accent); }
+.section-header__line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-2);
+  max-width: 200px;
+}
+
+/* Blinking caret */
+.caret {
+  display: inline-block;
+  width: 0.22em;
+  height: 0.7em;
+  background: var(--accent);
+  margin-left: 0.04em;
+  vertical-align: -0.15em;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease), transform 1s var(--ease);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal-l {
+  opacity: 0;
+  transform: translateX(-36px);
+  transition: opacity 0.9s var(--ease), transform 1s var(--ease);
+}
+.reveal-l.in { opacity: 1; transform: translateX(0); }
+.reveal-r {
+  opacity: 0;
+  transform: translateX(36px);
+  transition: opacity 0.9s var(--ease), transform 1s var(--ease);
+}
+.reveal-r.in { opacity: 1; transform: translateX(0); }
+.r-d1 { transition-delay: 0.08s; }
+.r-d2 { transition-delay: 0.18s; }
+.r-d3 { transition-delay: 0.28s; }
+.r-d4 { transition-delay: 0.38s; }
+.r-d5 { transition-delay: 0.48s; }
+.r-d6 { transition-delay: 0.58s; }
+.r-d7 { transition-delay: 0.68s; }
+
+/* ============================================================
+   PLACEHOLDER for AI-generated images
+   ============================================================ */
+.ai-placeholder {
+  width: 100%;
+  background: var(--bg-2);
+  border: 1px dashed var(--border-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  padding: 40px;
+  position: relative;
+}
+.ai-placeholder--square { aspect-ratio: 1; }
+.ai-placeholder--wide { aspect-ratio: 16 / 5; min-height: 140px; }
+.ai-placeholder--tall { aspect-ratio: 3 / 4; }
+.ai-placeholder--portrait { aspect-ratio: 4 / 5; }
+.ai-placeholder__id {
+  position: absolute;
+  top: 12px; left: 14px;
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  opacity: 0.7;
+}
+body.in-dark .ai-placeholder__id { color: var(--d-text-3); }
+.ai-placeholder__label {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.ai-placeholder__text {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 15px;
+  text-align: center;
+  color: var(--text-3);
+  max-width: 32ch;
+  line-height: 1.4;
+}
+body.in-dark .ai-placeholder {
+  background: var(--d-bg-2);
+  border-color: var(--d-border-2);
+}
+body.in-dark .ai-placeholder__text { color: var(--d-text-3); }
+
+/* ============================================================
+   SLIDE 01 — INTRO  (cinematic · dark v1 flow field)
+   ============================================================ */
+.s-intro {
+  background: #1A1A1A;
+  position: relative;
+  overflow: hidden;
+  color: #F5F3F0;
+}
+#intro-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+}
+
+/* Vertical grid lines — architectural blueprint feel */
+.s-intro__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  pointer-events: none;
+}
+.s-intro__grid span {
+  border-right: 1px solid rgba(245,243,240,0.035);
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: gridDrop 1.2s var(--ease) forwards;
+}
+.s-intro__grid span:nth-child(1) { animation-delay: 3.05s; }
+.s-intro__grid span:nth-child(2) { animation-delay: 3.10s; }
+.s-intro__grid span:nth-child(3) { animation-delay: 3.15s; }
+.s-intro__grid span:nth-child(4) { animation-delay: 3.20s; }
+.s-intro__grid span:nth-child(5) { animation-delay: 3.25s; }
+.s-intro__grid span:nth-child(6) { animation-delay: 3.30s; }
+.s-intro__grid span:nth-child(7) { animation-delay: 3.35s; }
+.s-intro__grid span:nth-child(8) { animation-delay: 3.40s; }
+.s-intro__grid span:nth-child(9) { animation-delay: 3.45s; }
+.s-intro__grid span:nth-child(10) { animation-delay: 3.50s; }
+@keyframes gridDrop {
+  0%   { opacity: 0; transform: scaleY(0); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+/* Corner brackets — drawn-on */
+.s-intro__bracket {
+  position: absolute;
+  width: 28px; height: 28px;
+  border-color: var(--accent);
+  z-index: 4;
+  opacity: 0;
+  animation: bracketIn 0.6s var(--ease) 4.4s forwards;
+}
+.s-intro .scroll-cue { color: #A39E97; }
+.s-intro__bracket--tl { top: 84px; left: 40px; border-top: 1.5px solid; border-left: 1.5px solid; }
+.s-intro__bracket--tr { top: 84px; right: 40px; border-top: 1.5px solid; border-right: 1.5px solid; }
+.s-intro__bracket--bl { bottom: 40px; left: 40px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+.s-intro__bracket--br { bottom: 40px; right: 40px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+@keyframes bracketIn {
+  0%   { opacity: 0; transform: scale(0.6); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.s-intro__inner { position: relative; z-index: 5; }
+
+.s-intro__meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: clamp(60px, 10vh, 140px);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #A39E97;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease) 3.2s forwards;
+}
+@keyframes fadeUp {
+  0%   { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Title — word-by-word cascade */
+.s-intro__title {
+  margin-bottom: 36px;
+  max-width: 14ch;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.32em;
+}
+.word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.06em 0;
+  vertical-align: bottom;
+}
+.word {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+  animation: wordRise 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) forwards;
+  filter: blur(8px);
+}
+.s-intro__title .word-wrap:nth-child(1) .word { animation-delay: 4.0s; }
+.s-intro__title .word-wrap:nth-child(2) .word { animation-delay: 4.18s; }
+.s-intro__title .word-wrap:nth-child(3) .word { animation-delay: 4.40s; }
+.word--accent { color: var(--accent); font-style: normal; }
+@keyframes wordRise {
+  0%   { opacity: 0; transform: translateY(110%); filter: blur(8px); }
+  60%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.s-intro__title .caret {
+  display: inline-block;
+  opacity: 0;
+  animation: fadeUp 0.4s var(--ease) 5.0s forwards, blink 1s step-end 5.2s infinite;
+}
+
+.s-intro__sub {
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.4;
+  color: #C8C3BC;
+  max-width: 56ch;
+  margin-bottom: 60px;
+  font-family: var(--f-display);
+  min-height: 2.8em;
+}
+.s-intro .word { color: #F5F3F0; }
+.s-intro .word--accent { color: var(--accent); }
+.typewriter {
+  position: relative;
+  overflow: hidden;
+}
+.typewriter::after {
+  content: "";
+  display: inline-block;
+  width: 0.22em;
+  height: 0.85em;
+  background: var(--accent);
+  margin-left: 0.18em;
+  vertical-align: -0.05em;
+  animation: blink 1s step-end infinite;
+  opacity: 0;
+}
+.typewriter.typing::after,
+.typewriter.done::after { opacity: 1; }
+
+.s-intro__credits {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 60px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(245,243,240,0.15);
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease) 5.6s forwards;
+  position: relative;
+}
+.s-intro .s-intro__credits .key { color: var(--accent); }
+.s-intro .s-intro__credits .val { color: #F5F3F0; }
+.s-intro__credits::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  animation: drawLine 1.6s var(--ease) 5.4s forwards;
+}
+@keyframes drawLine {
+  to { width: 100%; }
+}
+
+/* Ticker — right side data feed */
+.s-intro__ticker {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease) 3.0s forwards;
+}
+.ticker-row { display: flex; gap: 14px; justify-content: flex-end; align-items: center; }
+.ticker-k { color: var(--text-3); opacity: 0.65; }
+.ticker-v { color: var(--accent); min-width: 110px; text-align: right; }
+
+@media (max-width: 1100px) {
+  .s-intro__ticker { display: none; }
+}
+.s-intro__credits .cell { display: flex; flex-direction: column; gap: 6px; }
+.s-intro__credits .key {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.s-intro__credits .val {
+  font-family: var(--f-display);
+  font-size: 15px;
+  color: var(--text);
+}
+.scroll-cue {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.scroll-cue::after {
+  content: "";
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+@keyframes scroll-pulse {
+  0%, 100% { transform: scaleY(0.4); transform-origin: top; opacity: 0.4; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* ============================================================
+   SLIDE 02 — MARKET MOVING
+   ============================================================ */
+.s-market { background: var(--bg); }
+.s-market__lead { max-width: 56ch; margin-bottom: 70px; color: var(--text-2); }
+.counters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border-2);
+  border-bottom: 1px solid var(--border-2);
+}
+.counter {
+  padding: 36px 32px 36px 0;
+  border-right: 1px solid var(--border);
+}
+.counter:last-child { border-right: none; }
+.counter__num {
+  font-family: var(--f-display);
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.counter__num .suffix {
+  color: var(--text);
+  font-size: 0.5em;
+  margin-left: 4px;
+  vertical-align: super;
+}
+.counter__label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.counter__desc { font-size: 14px; line-height: 1.55; color: var(--text-2); }
+
+/* New slide 02 layout — title + copy left, funnel right */
+.s-market__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 90px;
+  margin-top: 40px;
+  align-items: center;
+}
+.s-market__copy h2 { margin-bottom: 32px; }
+.s-market__copy p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-2);
+  margin-bottom: 14px;
+  max-width: 52ch;
+}
+.s-market__copy p strong { color: var(--text); font-weight: 500; }
+.s-market__copy p em { color: var(--accent); font-style: normal; }
+.s-market__copy .lead-close {
+  margin-top: 26px;
+  font-family: var(--f-display);
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  max-width: 22ch;
+}
+.s-market__copy .lead-close em { color: var(--accent); font-style: normal; }
+
+/* Funnel viz — time compression diagram */
+.funnel-viz {
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  position: relative;
+}
+.funnel-viz svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+.funnel-bar {
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-opacity: 0.45;
+  fill: none;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  transition: stroke-dashoffset 1.1s var(--ease);
+}
+.funnel-tick {
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-opacity: 0.45;
+  fill: none;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+.funnel-diag {
+  stroke: var(--accent);
+  fill: none;
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  transition: stroke-dashoffset 1.6s var(--ease);
+}
+.funnel-diag--glow {
+  stroke-width: 8;
+  stroke-opacity: 0.14;
+  filter: blur(3px);
+}
+.funnel-diag--core {
+  stroke-width: 1.2;
+  stroke-opacity: 0.7;
+}
+.funnel-fill {
+  fill: var(--accent);
+  opacity: 0;
+  transition: opacity 0.8s var(--ease);
+}
+.funnel-text {
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+.funnel-label {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  fill: var(--text-3);
+}
+.funnel-value {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  fill: var(--text-3);
+  font-style: italic;
+}
+.funnel-value--now {
+  fill: var(--text-3);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 16px;
+}
+.funnel-arrow {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  fill: var(--accent);
+  letter-spacing: 0.3em;
+}
+.funnel-subtick {
+  stroke: var(--text-3);
+  stroke-width: 1;
+  fill: none;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease);
+}
+.funnel-band {
+  opacity: 0;
+  transition: opacity 1.4s var(--ease);
+}
+.funnel-viz.in .funnel-band { opacity: 1; transition-delay: 2.4s; }
+
+.funnel-viz.in .funnel-bar--top { stroke-dashoffset: 0; transition-delay: 0.15s; }
+.funnel-viz.in .funnel-tick--top { opacity: 1; transition-delay: 0.5s; }
+.funnel-viz.in .funnel-subtick--top { opacity: 0.45; transition-delay: 0.7s; }
+.funnel-viz.in .funnel-text--top-label { opacity: 0.7; transition-delay: 0.5s; }
+.funnel-viz.in .funnel-text--top-val { opacity: 1; transition-delay: 0.8s; }
+.funnel-viz.in .funnel-diag { stroke-dashoffset: 0; transition-delay: 1.0s; }
+.funnel-viz.in .funnel-text--mid { opacity: 1; transition-delay: 1.6s; }
+.funnel-viz.in .funnel-bar--bot { stroke-dashoffset: 0; transition-delay: 2.0s; }
+.funnel-viz.in .funnel-tick--bot { opacity: 1; transition-delay: 2.3s; }
+.funnel-viz.in .funnel-subtick--bot { opacity: 0.45; transition-delay: 2.3s; }
+.funnel-viz.in .funnel-text--bot-val { opacity: 1; transition-delay: 2.4s; }
+.funnel-viz.in .funnel-text--bot-label { opacity: 0.7; transition-delay: 2.6s; }
+.funnel-viz.in .funnel-fill { opacity: 0.13; transition-delay: 1.2s; }
+
+/* ============================================================
+   SLIDE 03 — MARKET MOVING (KPIs)
+   ============================================================ */
+.s-market { background: var(--bg); }
+.s-market h2 { margin-bottom: 0; }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(36px, 4vw, 70px);
+  margin-top: clamp(40px, 5vh, 70px);
+}
+.kpi { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.kpi__box {
+  position: relative;
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1;
+  background: var(--bg-warm);
+  border: 1px solid var(--border-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  transition: background 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.kpi__box:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.kpi__cite {
+  position: absolute;
+  top: 10px; right: 12px;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--text-3);
+}
+.kpi__num {
+  font-family: var(--f-display);
+  font-size: clamp(52px, 5.2vw, 80px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 400;
+  color: var(--accent);
+  display: flex;
+  align-items: baseline;
+}
+.kpi__suffix {
+  font-size: 0.42em;
+  font-family: var(--f-display);
+  letter-spacing: -0.02em;
+  margin-left: 0.06em;
+  color: var(--accent);
+}
+.kpi__currency {
+  font-size: 0.42em;
+  font-family: var(--f-display);
+  margin-right: 0.06em;
+  color: var(--text-2);
+  align-self: flex-start;
+  margin-top: 0.16em;
+}
+.kpi__caption {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  max-width: 220px;
+}
+.kpi__title {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  text-align: center;
+}
+.kpi__desc {
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.45;
+  color: var(--text);
+  font-family: var(--f-display);
+  letter-spacing: -0.005em;
+  width: 100%;
+  text-align: justify;
+}
+
+.kpi-sources {
+  margin-top: clamp(36px, 5vh, 60px);
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--f-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  line-height: 1.65;
+}
+.kpi-sources p { display: flex; gap: 8px; }
+.kpi-sources em { font-style: italic; color: var(--text-2); }
+.kpi-sources__n {
+  color: var(--accent);
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+/* ============================================================
+   SLIDE 04 — WHY TOPO
+   ============================================================ */
+.s-why { background: var(--bg); }
+.s-why__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 70px;
+  margin-top: 40px;
+  align-items: center;
+}
+.s-why__copy h2 { margin-bottom: 30px; }
+.s-why__copy p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-2);
+  margin-bottom: 18px;
+  max-width: 50ch;
+}
+.s-why__copy p strong { color: var(--text); font-weight: 500; }
+.s-why__bio {
+  padding: 36px 36px 34px;
+  background: var(--bg-warm);
+  border-left: 3px solid var(--accent);
+}
+.s-why__bio .label {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.s-why__bio .name {
+  font-family: var(--f-display);
+  font-size: 30px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+.s-why__bio .role {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 22px;
+}
+.s-why__bio p { font-size: 14px; line-height: 1.65; color: var(--text-2); }
+
+/* CV list inside bio card */
+.s-why__cv {
+  list-style: none;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.s-why__cv li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.s-why__cv .cv-num {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  font-weight: 500;
+}
+.s-why__cv strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Consultant card variant with embedded photo (TOPO blueprint frame) */
+.s-why__bio--with-photo {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) 1fr;
+  gap: 48px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 48px 38px;
+  align-items: start;
+}
+.s-why__bio-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1.5px solid var(--text);
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.s-why__bio-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%) contrast(1.05);
+  transition: filter 0.6s var(--ease);
+}
+.s-why__bio--with-photo:hover .s-why__bio-photo img {
+  filter: grayscale(0%) contrast(1);
+}
+/* Blueprint corner brackets (TL + BR), terracotta */
+.s-why__bio-photo::before,
+.s-why__bio-photo::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--accent);
+  z-index: 2;
+  pointer-events: none;
+}
+.s-why__bio-photo::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.s-why__bio-photo::after  { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+.s-why__bio--with-photo .s-why__cv {
+  margin-top: 16px;
+  padding-top: 14px;
+  gap: 10px;
+}
+.s-why__bio--with-photo .role { margin-bottom: 0; }
+.s-why__bio p strong { color: var(--text); font-weight: 500; }
+
+/* When the why-grid sits inside a redesign-state (sticky wrap), shrink visuals
+   so both the diamond diagram and the consultant card fit beneath the sticky title. */
+.redesign-state .s-why__grid {
+  margin-top: 0;
+  gap: 50px;
+  width: 100%;
+  align-items: center;
+}
+.redesign-state .s-why__diagram {
+  max-width: min(680px, calc(42vh * 1.565));
+}
+.redesign-state .s-why__bio--with-photo {
+  max-width: min(940px, 96%);
+}
+.redesign-state .s-why__bio--with-photo .s-why__bio-photo {
+  max-width: min(300px, 36vh);
+}
+
+/* Slide 04 — hinge diagram (two crossing diamonds, blueprint-minimal) */
+.s-why__diagram {
+  width: 100%;
+  /* Cap by both desktop max width and remaining vertical space so the slide fits in one viewport */
+  max-width: min(900px, calc(55vh * 1.565));
+  aspect-ratio: 720 / 460;
+  margin: 0 auto;
+}
+.s-why__diagram svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* Outer diamonds — stroke only, draw-in animation */
+.hinge-rhom {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.25;
+  stroke-linejoin: miter;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  transition: stroke-dashoffset 1.6s var(--ease);
+}
+.s-why__diagram.in .hinge-rhom--a { stroke-dashoffset: 0; transition-delay: 0.2s; }
+.s-why__diagram.in .hinge-rhom--b { stroke-dashoffset: 0; transition-delay: 0.5s; }
+
+/* Intersection core — semi-transparent accent + breathing animation */
+.hinge-core {
+  fill: var(--accent);
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 360px 230px;
+  transform: scale(0.9);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.s-why__diagram.in .hinge-core {
+  opacity: 0.22;
+  transform: scale(1);
+  transition-delay: 1.5s;
+  animation: hingeBreathe 4.5s ease-in-out infinite 2.8s;
+}
+@keyframes hingeBreathe {
+  0%, 100% { opacity: 0.18; }
+  50%      { opacity: 0.32; }
+}
+
+/* TOPO label inside the core — near-black, sits on the breathing accent */
+.hinge-topo {
+  font-family: var(--f-display);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  fill: var(--text);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+.s-why__diagram.in .hinge-topo { opacity: 1; transition-delay: 1.85s; }
+
+/* Outer label (above each diamond) */
+.hinge-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  fill: var(--text);
+  font-weight: 500;
+}
+
+/* Mono meta labels (numbering + descriptor) */
+.hinge-meta { opacity: 0; transition: opacity 0.6s var(--ease); }
+.s-why__diagram.in .hinge-meta { opacity: 1; transition-delay: 1.0s; }
+.s-why__diagram.in .hinge-meta--late { transition-delay: 1.2s; }
+
+.hinge-num {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  fill: var(--accent);
+  font-weight: 500;
+}
+.hinge-sub {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  fill: var(--text-3);
+}
+
+/* ============================================================
+   SLIDE 05 — APPROACH (cultural)
+   ============================================================ */
+.s-approach { background: var(--bg); }
+.s-approach__title em { color: var(--accent); }
+.s-approach__lead { max-width: 60ch; margin: 24px 0 50px; color: var(--text-2); }
+.callout-block {
+  background: var(--bg-warm);
+  border-left: 3px solid var(--accent);
+  padding: 36px 40px;
+  margin: 30px 0;
+}
+.callout-block p {
+  font-family: var(--f-display);
+  font-size: clamp(18px, 1.9vw, 24px);
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.callout-block p em { color: var(--accent); }
+
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-top: 50px;
+  align-items: start;
+}
+.philosophy-grid h2 { margin-bottom: 28px; }
+.philosophy-grid p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-2);
+  margin-bottom: 18px;
+  max-width: 50ch;
+}
+.philosophy-grid p strong { color: var(--text); }
+
+/* Slide 05 — redesign wrap (sticky title + scroll-driven state swap) */
+.redesign-wrap {
+  position: relative;
+  height: 220vh;
+  background: var(--bg);
+  scroll-snap-align: none;
+}
+/* Internal snap stops so the wrap doesn't get skipped by mandatory snap */
+.redesign-wrap .r-snap {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  pointer-events: none;
+}
+.redesign-wrap .r-snap--a { top: 0; }
+.redesign-wrap .r-snap--b { top: 110vh; }
+.redesign-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  padding: 120px var(--gutter) 80px;
+  display: flex;
+  flex-direction: column;
+}
+.redesign-inner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.redesign-title {
+  margin-bottom: 44px;
+}
+.redesign-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.redesign-state {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease), transform 0.8s var(--ease);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.redesign-state.in {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.redesign-state.out {
+  opacity: 0;
+  transform: translateY(-28px);
+}
+.redesign-state p {
+  font-size: clamp(12px, 1.12vw, 15px);
+  line-height: 1.55;
+  color: var(--text-2);
+  max-width: 88ch;
+  margin: 0;
+}
+.redesign-state p strong { color: var(--text); font-weight: 500; }
+.redesign-state p em { color: var(--accent); font-style: normal; }
+
+/* State A — bigger, callout-style with staggered line reveal */
+.redesign-state--a .redesign-callout {
+  position: relative;
+  padding-left: 40px;
+  max-width: 900px;
+}
+.redesign-state--a .redesign-callout::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 3px;
+  background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.redesign-state--a.in .redesign-callout::before {
+  animation: redesignBarDraw 1s var(--ease) 0.2s forwards;
+}
+@keyframes redesignBarDraw {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+.redesign-state--a .redesign-quote {
+  font-family: var(--f-display);
+  font-size: clamp(26px, 3.2vw, 42px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-weight: 400;
+  margin: 0;
+  max-width: none;
+}
+.redesign-state--a .redesign-quote em { color: var(--accent); font-style: normal; }
+.redesign-state--a .rq-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(22px);
+}
+.redesign-state--a.in .rq-line {
+  animation: rqLineRise 0.95s var(--ease) forwards;
+}
+.redesign-state--a.in .rq-line:nth-child(1) { animation-delay: 0.25s; }
+.redesign-state--a.in .rq-line:nth-child(2) { animation-delay: 0.7s; }
+.redesign-state--a.in .rq-line:nth-child(3) { animation-delay: 1.15s; }
+@keyframes rqLineRise {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.redesign-state--a .rq-line + .rq-line { margin-top: 0.35em; }
+.redesign-state .ai-placeholder {
+  max-width: 1000px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* Hybrid brain workflow diagram — sits on the page bg directly */
+.hb-diagram {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  position: relative;
+}
+.hb-diagram svg { width: 100%; height: auto; display: block; overflow: visible; }
+.hb-ring {
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-opacity: 0.55;
+  fill: none;
+}
+.hb-cross {
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-opacity: 0.22;
+  stroke-dasharray: 4 5;
+  fill: none;
+}
+.hb-hub-line {
+  stroke: var(--text);
+  stroke-width: 1;
+  stroke-opacity: 0.18;
+  stroke-dasharray: 3 4;
+  fill: none;
+}
+.hb-node-h {
+  fill: var(--bg-warm);
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+.hb-node-ai {
+  fill: var(--accent);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.hb-hub-square { fill: var(--text); }
+.hb-hub-square--accent { fill: var(--accent); }
+.hb-role {
+  font-family: var(--f-display);
+  font-size: 18px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: central;
+  letter-spacing: -0.01em;
+}
+.hb-role-h { fill: var(--text); }
+.hb-role-ai { fill: #FAFAF8; }
+.hb-num {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  fill: var(--accent);
+  text-transform: uppercase;
+}
+.hb-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  fill: var(--text-2);
+}
+.hb-hub-label {
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  fill: var(--text-3);
+  text-anchor: middle;
+}
+.hb-particle { fill: var(--accent); }
+
+.redesign-progress {
+  display: flex;
+  gap: 8px;
+  margin-top: 28px;
+  align-self: flex-start;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  align-items: center;
+}
+.redesign-progress__dots {
+  display: flex;
+  gap: 6px;
+}
+.redesign-progress__dot {
+  width: 22px;
+  height: 2px;
+  background: var(--border-2);
+  transition: background 0.4s var(--ease), width 0.4s var(--ease);
+}
+.redesign-progress__dot.active {
+  background: var(--accent);
+  width: 34px;
+}
+
+/* ============================================================
+   SLIDE 06 — HYBRID BRAIN
+   ============================================================ */
+.s-hybrid { background: var(--bg); }
+.s-hybrid__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 90px;
+  margin-top: 40px;
+  align-items: center;
+}
+.s-hybrid__copy h2 { margin-bottom: 30px; }
+.s-hybrid__copy p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-2);
+  margin-bottom: 18px;
+}
+.s-hybrid__copy p strong { color: var(--text); font-weight: 500; }
+.s-hybrid__viz {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.s-hybrid__viz svg { width: 100%; height: 100%; display: block; }
+
+/* ============================================================
+   DARK ZONE — slides 7-11 (the model)
+   ============================================================ */
+.s-dark {
+  background: var(--d-bg);
+  color: var(--d-text);
+}
+.s-dark .section-header { color: var(--d-text-3); }
+.s-dark .section-header__line { background: var(--d-border-2); }
+.s-dark .t-lg, .s-dark .t-xl, .s-dark .t-md { color: var(--d-text); }
+.s-dark p { color: var(--d-text-2); }
+
+/* ============================================================
+   SLIDE 07 — THE MODEL (overview, 4 services)
+   ============================================================ */
+.s-model {
+  position: relative;
+  background: var(--d-bg);
+  color: var(--d-text);
+}
+.s-model .h-slide__inner {
+  justify-content: center;
+  max-width: 1280px;
+}
+.s-model__intro {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.s-model__pretitle {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+}
+.s-model__title {
+  margin: 0 auto 28px;
+  max-width: 20ch;
+}
+.s-model__title em { color: var(--accent); }
+.s-model__sub {
+  font-family: var(--f-display);
+  font-size: clamp(18px, 1.8vw, 22px);
+  color: var(--d-text-2);
+  max-width: 64ch;
+  margin: 0 auto;
+  line-height: 1.4;
+}
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 70px;
+}
+.model-card {
+  background: var(--d-bg-2);
+  border: 1px solid var(--d-border-2);
+  padding: 32px 26px 28px;
+  min-height: 280px;
+  position: relative;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.model-card:hover {
+  border-color: var(--accent);
+  background: var(--d-bg-3);
+  transform: translateY(-4px);
+}
+.model-card__num {
+  font-family: var(--f-mono);
+  font-size: 36px;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--accent);
+  margin-bottom: 22px;
+  letter-spacing: -0.01em;
+}
+.model-card__name {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  margin-bottom: 14px;
+  color: var(--d-text);
+}
+.model-card__body {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--d-text-2);
+  margin-bottom: 16px;
+}
+.model-card__meta {
+  position: absolute;
+  bottom: 22px;
+  left: 26px;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.model-cue {
+  margin-top: 60px;
+  text-align: center;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--d-text-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.model-cue::before, .model-cue::after {
+  content: "";
+  width: 60px;
+  height: 1px;
+  background: var(--d-border-2);
+}
+.model-cue .arrow { color: var(--accent); animation: arrow-pulse 1.6s ease-in-out infinite; }
+@keyframes arrow-pulse {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+}
+
+/* ============================================================
+   HORIZONTAL SCROLL SECTION (slides 8-11)
+   ============================================================ */
+.horizontal-wrap {
+  position: relative;
+  background: var(--d-bg);
+}
+.horizontal-wrap--2 { height: 200vh; }  /* 2 panels */
+.horizontal-wrap--3 { height: 300vh; }  /* 3 panels */
+.horizontal-wrap--4 { height: 400vh; }  /* 4 panels (incl. spacer) */
+.horizontal-wrap--5 { height: 500vh; }  /* 5 panels */
+.horizontal-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--d-bg);
+}
+.horizontal-track {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100vh;
+  display: flex;
+  will-change: transform;
+}
+.horizontal-wrap--2 .horizontal-track { width: 200vw; }
+.horizontal-wrap--3 .horizontal-track { width: 300vw; }
+.horizontal-wrap--4 .horizontal-track { width: 400vw; }
+.horizontal-wrap--5 .horizontal-track { width: 500vw; }
+
+.h-slide--spacer { background: var(--d-bg); }
+.h-slide__inner--recap {
+  justify-content: center;
+  max-width: 1280px;
+}
+
+.recap__header {
+  text-align: center;
+  margin-bottom: clamp(36px, 5vh, 60px);
+}
+.recap__eyebrow {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.recap__title {
+  font-family: var(--f-display);
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--d-text);
+  max-width: 22ch;
+  margin: 0 auto;
+}
+.recap__title em { color: var(--accent); font-style: normal; }
+
+.recap__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(18px, 2vw, 32px);
+}
+.recap-card {
+  background: var(--d-bg-2);
+  border: 1px solid var(--d-border-2);
+  padding: 26px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.recap-card:hover {
+  border-color: var(--accent);
+  background: var(--d-bg-3);
+  transform: translateY(-3px);
+}
+.recap-card__num {
+  font-family: var(--f-mono);
+  font-size: 28px;
+  color: var(--accent);
+  line-height: 1;
+}
+.recap-card__label {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--d-text-3);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--d-border);
+}
+.recap-card__title {
+  font-family: var(--f-display);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--d-text);
+  margin-top: 4px;
+}
+.recap-card__body {
+  font-family: var(--f-body);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--d-text-2);
+  margin-top: auto;
+}
+
+/* Roadmap workflow recap (spacer of hwrap3) */
+.roadmap__header {
+  text-align: center;
+  margin-bottom: clamp(28px, 4vh, 50px);
+}
+.roadmap__eyebrow {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.roadmap__title {
+  font-family: var(--f-display);
+  font-size: clamp(28px, 3.4vw, 46px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--d-text);
+  margin-bottom: 12px;
+}
+.roadmap__title em { color: var(--accent); font-style: normal; }
+.roadmap__sub {
+  font-family: var(--f-display);
+  font-size: 14px;
+  color: var(--d-text-3);
+  font-style: italic;
+}
+.roadmap__svg {
+  width: 100%;
+  max-width: 1180px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.rm-node rect {
+  fill: var(--d-bg-2);
+  stroke: var(--d-border-2);
+  stroke-width: 1.2;
+  transition: stroke 0.4s var(--ease), fill 0.4s var(--ease);
+}
+.rm-node--final rect {
+  fill: var(--accent-dim);
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+.rm-node:hover rect {
+  stroke: var(--accent);
+  fill: var(--d-bg-3);
+}
+.rm-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  fill: var(--accent);
+}
+.rm-name {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  fill: var(--d-text);
+}
+.rm-name--final {
+  font-size: 20px;
+}
+.rm-meta {
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  fill: var(--d-text-3);
+}
+.rm-divider {
+  stroke: var(--d-border);
+  stroke-width: 0.8;
+}
+.rm-item {
+  font-family: var(--f-body);
+  font-size: 12.5px;
+  fill: var(--d-text-2);
+}
+.rm-link {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.6;
+}
+
+/* Curriculum 03 — short variant with channel detail */
+.curriculum--short { padding-bottom: 60px; }
+.channel-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 90px);
+  align-items: center;
+  padding-top: 30px;
+}
+.channel-detail__pretitle {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 22px;
+}
+.channel-detail__title {
+  font-family: var(--f-display);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--d-text);
+  margin-bottom: 24px;
+}
+.channel-detail__body {
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--d-text-2);
+  margin-bottom: 36px;
+  max-width: 50ch;
+}
+.channel-detail__bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--d-border);
+}
+.channel-detail__bullets li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--d-border);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--d-text-2);
+}
+.channel-detail__bullets strong { color: var(--d-text); font-weight: 500; }
+.cd-num {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  padding-top: 4px;
+}
+
+/* WhatsApp mockup */
+.channel-detail__mockup {
+  display: flex;
+  justify-content: center;
+}
+.wa-frame {
+  width: 100%;
+  max-width: 380px;
+  background: var(--d-bg-2);
+  border: 1px solid var(--d-border-2);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+}
+.wa-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 18px;
+  border-bottom: 1px solid var(--d-border);
+  background: var(--d-bg-3);
+}
+.wa-avatar {
+  width: 38px;
+  height: 38px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+.wa-avatar__init {
+  font-family: var(--f-display);
+  font-size: 16px;
+  font-weight: 500;
+  color: #FAFAF8;
+}
+.wa-avatar__dot {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  background: #6BBE7B;
+  border: 2px solid var(--d-bg-3);
+}
+.wa-meta__name {
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--d-text);
+  letter-spacing: -0.01em;
+}
+.wa-meta__status {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6BBE7B;
+  margin-top: 2px;
+}
+.wa-thread {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--d-bg-2);
+  background-image:
+    linear-gradient(0deg, rgba(204,124,94,0.02), rgba(204,124,94,0.02)),
+    repeating-linear-gradient(90deg, transparent 0 28px, rgba(245,243,240,0.015) 28px 29px);
+}
+.wa-msg {
+  max-width: 78%;
+  padding: 10px 12px 22px;
+  font-family: var(--f-body);
+  font-size: 12px;
+  line-height: 1.45;
+  position: relative;
+}
+.wa-msg p { margin: 0; }
+.wa-msg--in {
+  align-self: flex-start;
+  background: var(--d-bg-3);
+  color: var(--d-text);
+}
+.wa-msg--out {
+  align-self: flex-end;
+  background: rgba(204,124,94,0.22);
+  color: var(--d-text);
+  border-left: 2px solid var(--accent);
+}
+.wa-time {
+  position: absolute;
+  bottom: 6px;
+  right: 10px;
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: var(--d-text-3);
+}
+.wa-msg--typing {
+  align-self: flex-start;
+  display: flex;
+  gap: 4px;
+  padding: 12px 14px;
+  background: var(--d-bg-3);
+}
+.wa-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: wa-bounce 1.2s ease-in-out infinite;
+}
+.wa-dot:nth-child(2) { animation-delay: 0.18s; }
+.wa-dot:nth-child(3) { animation-delay: 0.36s; }
+@keyframes wa-bounce {
+  0%, 60%, 100% { opacity: 0.4; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* Big chart recap panel (spacer of hwrap4) */
+.big-chart {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.big-chart__header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.big-chart__eyebrow {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.big-chart__title {
+  font-family: var(--f-display);
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--d-text);
+  margin-bottom: 18px;
+}
+.big-chart__title em { color: var(--accent); font-style: normal; }
+.big-chart__legend {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.big-chart__legend .line-marker {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.big-chart__legend .l-dim .line-marker {
+  background: #A39E97;
+  background-image: linear-gradient(to right, #A39E97 50%, transparent 50%);
+  background-size: 4px 100%;
+}
+.big-chart__legend .l-dim { color: var(--d-text-3); }
+.big-chart__legend .l-topo .line-marker { background: var(--accent); }
+.big-chart__legend .l-topo { color: var(--accent); }
+.big-chart__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.big-chart__caption {
+  text-align: center;
+  font-family: var(--f-display);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--d-text-3);
+  margin-top: 20px;
+}
+
+/* Curriculum 04 — Automations: brief copy + bottleneck unblock viz */
+.auto-detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(40px, 5vh, 70px);
+  padding-top: 30px;
+}
+.auto-detail__copy {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+.auto-detail__lead {
+  font-family: var(--f-display);
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--d-text);
+  margin-bottom: 22px;
+}
+.auto-detail__body {
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--d-text-2);
+}
+.auto-detail__viz {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.bottleneck-viz {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.bn-streams path {
+  fill: none;
+  stroke: rgba(245,243,240,0.18);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+.bn-throat {
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 0.7;
+}
+.bn-node rect {
+  fill: var(--accent);
+  stroke: var(--accent-deep);
+  stroke-width: 1.4;
+  animation: bn-node-pulse 2.4s ease-in-out infinite;
+}
+@keyframes bn-node-pulse {
+  0%, 100% { transform: scale(1); transform-origin: 600px 180px; }
+  50%      { transform: scale(1.06); transform-origin: 600px 180px; }
+}
+.bn-node-mark {
+  stroke: #FAFAF8;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.bn-label {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  fill: var(--accent);
+}
+.bn-axis {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  fill: var(--d-text-3);
+}
+.bn-particle { opacity: 0.95; }
+.h-slide {
+  width: 100vw;
+  height: 100vh;
+  flex: 0 0 100vw;
+  padding: 120px var(--gutter) 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+}
+.h-slide__inner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.h-slide__inner--center {
+  justify-content: center;
+  align-items: stretch;
+  max-width: 980px;
+}
+.h-slide__inner--center .h-slide__num {
+  font-size: clamp(64px, 8vw, 96px);
+  margin-bottom: 32px;
+  opacity: 0.85;
+}
+.h-slide__inner--center .h-slide__name {
+  font-size: clamp(44px, 6vw, 80px);
+  margin-bottom: 30px;
+}
+.h-slide__inner--center .h-slide__sub {
+  font-size: clamp(18px, 1.7vw, 24px);
+  color: var(--d-text-2);
+  margin-bottom: 50px;
+}
+.h-slide__metric {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: center;
+  padding-top: 18px;
+  border-top: 1px solid var(--d-border-2);
+  width: max-content;
+  margin: 0 auto;
+}
+.h-progress {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+.h-progress__dot {
+  width: 36px;
+  height: 3px;
+  background: var(--d-border-2);
+  transition: background 0.4s var(--ease);
+}
+.h-progress__dot.active { background: var(--accent); }
+
+/* h-slide content layouts */
+.h-slide__num {
+  font-family: var(--f-mono);
+  font-size: 64px;
+  line-height: 1;
+  color: var(--accent);
+  font-weight: 400;
+  margin-bottom: 22px;
+  letter-spacing: -0.02em;
+}
+.h-slide__label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--d-text-3);
+  margin-bottom: 14px;
+}
+.h-slide__name {
+  font-family: var(--f-display);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin-bottom: 22px;
+  color: var(--d-text);
+}
+.h-slide__sub {
+  font-family: var(--f-display);
+  font-size: clamp(17px, 1.6vw, 22px);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--d-text-2);
+  max-width: 60ch;
+  margin-bottom: 40px;
+}
+
+/* Slide 8 — Classes layout */
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--d-border-2);
+  border: 1px solid var(--d-border-2);
+  flex: 1;
+  max-height: 460px;
+}
+.class-cell {
+  background: var(--d-bg);
+  padding: 26px 22px 20px;
+  display: flex;
+  flex-direction: column;
+}
+.class-cell__week {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.class-cell__name {
+  font-family: var(--f-display);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin-bottom: 16px;
+  color: var(--d-text);
+}
+.class-cell__topics {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.class-cell__topics li {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--d-text-2);
+  padding-left: 12px;
+  position: relative;
+}
+.class-cell__topics li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+}
+
+/* Slide 9 — Projection Sessions layout */
+.sessions-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  flex: 1;
+}
+.session-card {
+  background: var(--d-bg-2);
+  border: 1px solid var(--d-border-2);
+  padding: 28px 28px 24px;
+  display: flex;
+  flex-direction: column;
+}
+.session-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--d-border);
+}
+.session-card__num {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.session-card__week {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--d-text-3);
+}
+.session-card__name {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin-bottom: 14px;
+  color: var(--d-text);
+}
+.session-card__intro {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--d-text-2);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.session-card__topics {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.session-card__topics li {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--d-text-2);
+  padding-left: 12px;
+  position: relative;
+}
+.session-card__topics li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+}
+
+/* Slide 10 — Channel layout */
+.channel-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 50px;
+  flex: 1;
+  align-items: start;
+}
+.channel-features {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.channel-feature {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--d-border);
+}
+.channel-feature__num {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.channel-feature__name {
+  font-family: var(--f-display);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+  color: var(--d-text);
+}
+.channel-feature__desc { font-size: 13px; line-height: 1.5; color: var(--d-text-2); }
+
+.channel-chart {
+  background: var(--d-bg-2);
+  border: 1px solid var(--d-border-2);
+  padding: 24px 24px 18px;
+}
+.channel-chart--compact {
+  background: transparent;
+  border: none;
+  padding: 0;
+  max-width: 720px;
+  margin: 40px auto 0;
+}
+.channel-chart--compact .channel-chart__legend { border-bottom: none; margin-bottom: 4px; padding-bottom: 8px; }
+.channel-chart--compact #curve-svg { max-height: 220px; }
+.channel-chart__title {
+  font-family: var(--f-display);
+  font-size: 15px;
+  margin-bottom: 12px;
+  color: var(--d-text);
+}
+.channel-chart__legend {
+  display: flex;
+  gap: 20px;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--d-border);
+  margin-bottom: 12px;
+}
+.channel-chart__legend .line-marker {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.channel-chart__legend .l-dim .line-marker { background: var(--d-text-3); background-image: linear-gradient(to right, var(--d-text-3) 50%, transparent 50%); background-size: 4px 100%; }
+.channel-chart__legend .l-dim { color: var(--d-text-3); }
+.channel-chart__legend .l-topo .line-marker { background: var(--accent); }
+.channel-chart__legend .l-topo { color: var(--accent); }
+
+/* Slide 11 — Automations layout */
+.automations-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  flex: 1;
+  align-items: start;
+}
+.auto-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.auto-step {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--d-border);
+  align-items: start;
+}
+.auto-step__num {
+  font-family: var(--f-mono);
+  font-size: 22px;
+  color: var(--accent);
+  line-height: 1;
+}
+.auto-step__name {
+  font-family: var(--f-display);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+  color: var(--d-text);
+}
+.auto-step__by {
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--d-text-3);
+  margin-bottom: 6px;
+}
+.auto-step__desc { font-size: 12.5px; line-height: 1.5; color: var(--d-text-2); }
+
+.auto-deliv {
+  background: var(--d-bg-2);
+  border: 1px solid var(--d-border-2);
+  padding: 26px 26px 22px;
+}
+.auto-deliv__label {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.auto-deliv__title {
+  font-family: var(--f-display);
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
+}
+.auto-deliv__list { list-style: none; }
+.auto-deliv__list li {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--d-text-2);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--d-border);
+}
+.auto-deliv__list li:last-child { border-bottom: none; }
+.auto-deliv__list li strong {
+  display: block;
+  color: var(--d-text);
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* ============================================================
+   SLIDE 12 — TAKEAWAY (light again, with matryoshka)
+   ============================================================ */
+.s-takeaway { background: var(--bg); }
+.s-takeaway__grid {
+  margin-top: 50px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr);
+  gap: clamp(40px, 6vw, 90px);
+  align-items: center;
+}
+.layers-table {
+  border-top: 1px solid var(--border-3);
+}
+.layer-row {
+  display: grid;
+  grid-template-columns: 140pt 1fr;
+  gap: 30px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: baseline;
+  transition: padding 0.3s var(--ease), background 0.3s var(--ease), border-color 0.3s var(--ease);
+  margin: 0 -12px;
+  padding-left: 12px;
+  padding-right: 12px;
+  cursor: pointer;
+}
+.layer-row:hover,
+.layer-row.is-active {
+  background: var(--bg-warm);
+  border-color: var(--accent);
+}
+.layer-row__label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+.layer-row__body {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+/* Matryoshka — five concentric squares, hover-linked to layer rows */
+.matryoshka {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+}
+.matryoshka__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.matryoshka-ring {
+  fill: transparent;
+  stroke: var(--border-3);
+  stroke-width: 1.2;
+  transition: stroke 0.35s var(--ease), stroke-width 0.35s var(--ease), fill 0.35s var(--ease);
+  cursor: pointer;
+}
+.matryoshka-ring:hover { stroke: var(--accent); }
+.matryoshka-ring.is-active {
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  fill: var(--accent-dim);
+}
+.matryoshka-tag {
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.28em;
+  fill: var(--text-3);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease), fill 0.3s var(--ease);
+  pointer-events: none;
+}
+.matryoshka-tag.is-active {
+  opacity: 1;
+  fill: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .s-takeaway__grid { grid-template-columns: 1fr; }
+  .matryoshka { max-width: 280px; }
+}
+.takeaway-closer {
+  margin-top: 50px;
+  padding: 36px 40px;
+  background: var(--bg-warm);
+  border-left: 3px solid var(--accent);
+}
+.takeaway-closer__quote {
+  font-family: var(--f-display);
+  font-size: clamp(20px, 2.1vw, 28px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin-bottom: 26px;
+}
+.takeaway-closer__quote em { color: var(--accent); }
+.takeaway-ba {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border-3);
+  border: 1px solid var(--border-3);
+}
+.ba-cell {
+  background: var(--bg-warm);
+  padding: 18px 22px;
+}
+.ba-cell .label {
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.ba-cell p { font-size: 14px; line-height: 1.55; color: var(--text); }
+
+/* ============================================================
+   SYNTHESIS — Dark interstitial with scroll-driven radial reveal
+   ============================================================ */
+.synthesis {
+  background: var(--d-bg);
+  color: var(--d-text);
+  height: 200vh; /* extra scroll for the transition */
+  position: relative;
+}
+.synthesis__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px var(--gutter);
+  overflow: hidden;
+}
+#synth-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+  opacity: 0.5;
+}
+.synthesis__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+}
+
+/* The radial mask — a cream-coloured disc grows from the centre,
+   "eating" the dark backdrop and revealing the light slide below.
+   --mask-r is updated by JS based on scroll progress. */
+.synthesis__mask {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  z-index: 5;
+  pointer-events: none;
+  clip-path: circle(var(--mask-r, 0px) at 50% 50%);
+  -webkit-clip-path: circle(var(--mask-r, 0px) at 50% 50%);
+  will-change: clip-path;
+  transition: clip-path 60ms linear;
+}
+.synthesis__pretitle {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 42px;
+}
+.synthesis__title {
+  font-family: var(--f-display);
+  font-size: clamp(56px, 9vw, 132px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--d-text);
+  margin-bottom: 64px;
+}
+.synthesis__title em { color: var(--accent); font-style: normal; }
+.synthesis__sub {
+  font-family: var(--f-display);
+  font-size: clamp(18px, 2vw, 26px);
+  font-style: italic;
+  color: var(--d-text-2);
+  margin: 0 auto 50px;
+  max-width: 38ch;
+  line-height: 1.4;
+}
+.synthesis__viz {
+  margin: 0 auto 54px;
+  max-width: 340px;
+}
+.synthesis__viz svg { width: 100%; height: auto; display: block; }
+.synth-blocks rect {
+  fill: var(--accent);
+  opacity: 0;
+  animation: synth-block-in 0.6s var(--ease) forwards;
+}
+.synth-blocks rect:nth-child(1) { animation-delay: 0.6s; }
+.synth-blocks rect:nth-child(2) { animation-delay: 0.78s; }
+.synth-blocks rect:nth-child(3) { animation-delay: 0.96s; }
+.synth-blocks rect:nth-child(4) { animation-delay: 1.14s; }
+@keyframes synth-block-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.synth-baseline {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: synth-baseline-draw 1.2s var(--ease) 1.4s forwards;
+}
+@keyframes synth-baseline-draw {
+  to { stroke-dashoffset: 0; }
+}
+.synthesis__cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--d-text-3);
+  padding-top: 26px;
+  border-top: 1px solid var(--d-border-2);
+}
+.synthesis__arrow {
+  color: var(--accent);
+  animation: arrow-down-pulse 1.6s ease-in-out infinite;
+  font-size: 16px;
+}
+
+/* ============================================================
+   SLIDE 13 — EPIC CLOSE (gris topo, header-style logo)
+   ============================================================ */
+.s-close {
+  background: #1E1E1E; /* gris topo, matches the brand site */
+  color: var(--d-text);
+  position: relative;
+  overflow: hidden;
+}
+#close-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+  opacity: 0.45;
+}
+.s-close__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 100vh;
+  padding: 60px var(--gutter);
+}
+
+/* Header-style logo, scaled up for the finale — proportions matched to the brand site */
+.s-close__brand {
+  margin-bottom: 56px;
+  gap: 24px;
+}
+.s-close__brand .logo__squares { gap: 12px; }
+.s-close__brand .logo__square {
+  width: 56px;
+  height: 56px;
+  border: 1.6px solid var(--d-text);
+}
+.s-close__brand .logo__text {
+  font-family: var(--f-display);
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--d-text);
+}
+
+.s-close__rule {
+  width: clamp(140px, 16vw, 240px);
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.7;
+  margin: 26px 0;
+}
+
+.s-close__tagline {
+  font-family: var(--f-display);
+  font-size: clamp(28px, 3.6vw, 54px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--d-text);
+  margin: 16px 0;
+  max-width: 22ch;
+}
+.s-close__tagline em { color: var(--accent); font-style: normal; }
+
+.s-close__signoff {
+  margin-top: 36px;
+  font-family: var(--f-mono);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.s-close__name {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--d-text);
+}
+.s-close__role {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--d-text-3);
+  font-weight: 400;
+  margin-left: 6px;
+}
+.s-close__contact-line {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+
+.s-close__restart {
+  margin-top: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 26px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--d-text-2);
+  border: 1px solid var(--d-border-2);
+  text-decoration: none;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease), background 0.3s var(--ease);
+  cursor: pointer;
+}
+.s-close__restart:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(204, 124, 94, 0.06);
+}
+.s-close__restart-arrow {
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.s-close__footer {
+  position: absolute;
+  bottom: 24px;
+  left: var(--gutter);
+  right: var(--gutter);
+  text-align: center;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--d-text-3);
+  z-index: 2;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .slide { padding: 90px 6vw 60px; }
+  .nav__meta { display: none; }
+  .s-intro__credits { grid-template-columns: 1fr; gap: 20px; }
+  .counters { grid-template-columns: 1fr; }
+  .counter { border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 24px; }
+  .s-market__grid { grid-template-columns: 1fr; gap: 50px; }
+  .funnel-viz { max-width: 340px; }
+  .era-track { grid-template-columns: 1fr; }
+  .s-why__grid, .philosophy-grid, .s-hybrid__grid { grid-template-columns: 1fr; gap: 40px; }
+  .redesign-wrap { height: auto; }
+  .redesign-sticky { position: relative; height: auto; padding: 90px 6vw 60px; }
+  .redesign-state { position: relative; transform: none; opacity: 1; pointer-events: auto; margin-bottom: 50px; }
+  .redesign-state.out { opacity: 0.4; transform: none; }
+  .model-grid { grid-template-columns: 1fr 1fr; }
+  .horizontal-wrap { height: auto; }
+  .horizontal-sticky { position: relative; height: auto; }
+  .horizontal-track { width: 100%; flex-direction: column; }
+  .h-slide { width: 100%; height: auto; min-height: 100vh; }
+  .h-progress { display: none; }
+  .classes-grid { grid-template-columns: 1fr; max-height: none; }
+  .sessions-layout, .channel-layout, .automations-layout { grid-template-columns: 1fr; gap: 30px; }
+  .layer-row { grid-template-columns: 1fr; gap: 8px; }
+  .s-close__contact-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Auth gate — restricts access until the right key is entered -->
+<div class="auth-gate" id="auth-gate" aria-modal="true" role="dialog">
+  <canvas id="auth-canvas"></canvas>
+  <div class="auth-gate__inner">
+    <a href="#" class="auth-gate__brand" aria-label="Topo">
+      <div class="auth-gate__logo">
+        <div class="auth-gate__square"></div>
+        <div class="auth-gate__square"></div>
+        <div class="auth-gate__square"></div>
+        <div class="auth-gate__square"></div>
+      </div>
+      <span class="auth-gate__wordmark">TOPO</span>
+    </a>
+
+    <div class="auth-gate__rule"></div>
+
+    <div class="auth-gate__pretitle">Restricted access</div>
+    <h1 class="auth-gate__title">AI Transformation <em>Program.</em></h1>
+    <p class="auth-gate__sub">For Technopolis Group — confidential.</p>
+
+    <form class="auth-gate__form" id="auth-form" autocomplete="off">
+      <label class="auth-gate__label" for="auth-pass">Enter access key</label>
+      <div class="auth-gate__row">
+        <input id="auth-pass" type="password" class="auth-gate__input" spellcheck="false" autocomplete="off" />
+        <button type="submit" class="auth-gate__btn">Unlock<span class="auth-gate__btn-arrow">→</span></button>
+      </div>
+      <div class="auth-gate__error" id="auth-error"></div>
+    </form>
+
+  </div>
+</div>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader__logo">
+    <div class="loader__square"></div>
+    <div class="loader__square"></div>
+    <div class="loader__square"></div>
+    <div class="loader__square"></div>
+  </div>
+  <div class="loader__text">Loading proposal</div>
+</div>
+
+<!-- Custom cursor -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- Progress bar -->
+<div class="nav__progress" id="progress"></div>
+
+<!-- Nav -->
+<nav class="nav" id="nav">
+  <a href="#s1" class="logo">
+    <div class="logo__squares">
+      <div class="logo__square"></div>
+      <div class="logo__square"></div>
+      <div class="logo__square"></div>
+      <div class="logo__square"></div>
+    </div>
+    <span class="logo__text">Topo</span>
+  </a>
+  <div class="nav__meta">
+    <span id="nav-progress">01 / 13</span>
+    <span>Technopolis Group · Brussels</span>
+  </div>
+</nav>
+
+<!-- ============================================================
+     SLIDE 01 — INTRO
+     ============================================================ -->
+<section class="slide s-intro" id="s1" data-zone="dark">
+  <canvas id="intro-canvas"></canvas>
+
+
+  <div class="slide__inner s-intro__inner">
+    <div class="s-intro__meta">
+      <span class="scramble" data-text="Proposal · May 2026">Proposal · May 2026</span>
+      <span class="scramble" data-text="For Technopolis Group · Brussels" data-hoverable>For Technopolis Group · Brussels</span>
+    </div>
+
+    <h1 class="t-xl s-intro__title">
+      <span class="word-wrap"><span class="word">AI</span></span>
+      <span class="word-wrap"><span class="word">Transformation</span></span>
+      <span class="word-wrap"><span class="word word--accent">Program.<span class="caret"></span></span></span>
+    </h1>
+
+    <p class="s-intro__sub typewriter" data-text="A four-week program designed to make AI part of how senior consultants work. Letting them explode their maximum potential in this new era."></p>
+
+    <div class="s-intro__credits">
+      <div class="cell"><span class="key">Client</span><span class="val">Technopolis Group</span></div>
+      <div class="cell"><span class="key">For</span><span class="val">Carmen Moreno Martínez</span></div>
+      <div class="cell"><span class="key">From</span><span class="val">Topo · Matías Capurro</span></div>
+    </div>
+
+  </div>
+
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<!-- ============================================================
+     SLIDE 02 — MARKET MOVING
+     ============================================================ -->
+<section class="slide s-market slide--top" id="s2">
+  <div class="slide__inner">
+    <div class="section-header reveal">
+      <span class="section-header__num">02</span>
+      <span class="section-header__line"></span>
+      <span>The shift</span>
+    </div>
+    <h2 class="t-lg reveal r-d1">AI era, <em>AI demands.</em></h2>
+
+    <div class="s-market__grid">
+      <div class="funnel-viz reveal-l r-d2" id="funnel-viz">
+        <svg viewBox="0 0 520 440" xmlns="http://www.w3.org/2000/svg" aria-label="Time compression: from one week before AI to six hours in the AI era">
+          <defs>
+            <!-- Soft band gradient: transparent → accent → transparent (vertical) -->
+            <linearGradient id="funnelBand" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#CC7C5E" stop-opacity="0"/>
+              <stop offset="0.5" stop-color="#CC7C5E" stop-opacity="0.42"/>
+              <stop offset="1" stop-color="#CC7C5E" stop-opacity="0"/>
+            </linearGradient>
+            <!-- Clip the moving band to the funnel shape (subtle curve — less pinched than before) -->
+            <clipPath id="funnelClip">
+              <path d="M40 80 L380 80 Q335 230 250 380 L170 380 Q85 230 40 80 Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- Faint static volume fill — gives the funnel a body so the shape is visible between band cycles -->
+          <path class="funnel-fill" d="M40 80 L380 80 Q335 230 250 380 L170 380 Q85 230 40 80 Z"/>
+
+          <!-- Animated downward flow band, clipped to funnel shape -->
+          <g class="funnel-band" clip-path="url(#funnelClip)">
+            <rect x="0" width="520" height="160" fill="url(#funnelBand)">
+              <animate attributeName="y" from="-80" to="380" dur="4.8s" repeatCount="indefinite"/>
+            </rect>
+          </g>
+
+          <!-- TOP value — sits on top of the long bar -->
+          <text class="funnel-text funnel-text--top-val funnel-value" x="210" y="68" text-anchor="middle">1 week</text>
+
+          <!-- Top measurement bar (wide) + end ticks -->
+          <line class="funnel-bar funnel-bar--top" x1="40" y1="80" x2="380" y2="80"/>
+          <line class="funnel-tick funnel-tick--top" x1="40" y1="68" x2="40" y2="92"/>
+          <line class="funnel-tick funnel-tick--top" x1="380" y1="68" x2="380" y2="92"/>
+
+          <!-- Subdivision ticks on top bar — suggest time units (ruler feel) -->
+          <g class="funnel-subtick funnel-subtick--top">
+            <line x1="88.6" y1="80" x2="88.6" y2="87"/>
+            <line x1="137.1" y1="80" x2="137.1" y2="87"/>
+            <line x1="185.7" y1="80" x2="185.7" y2="87"/>
+            <line x1="234.3" y1="80" x2="234.3" y2="87"/>
+            <line x1="282.9" y1="80" x2="282.9" y2="87"/>
+            <line x1="331.4" y1="80" x2="331.4" y2="87"/>
+          </g>
+
+          <!-- Side label, very subtle -->
+          <text class="funnel-text funnel-text--top-label funnel-label" x="395" y="84" text-anchor="start">Before AI</text>
+
+          <!-- Diagonals removed — the funnel shape is now suggested by the animated band + bar widths alone -->
+
+          <!-- Mid indicator -->
+          <text class="funnel-text funnel-text--mid funnel-arrow" x="210" y="235" text-anchor="middle">▼</text>
+
+          <!-- BOTTOM value — sits on top of the short bar -->
+          <text class="funnel-text funnel-text--bot-val funnel-value funnel-value--now" x="210" y="370" text-anchor="middle">6 hours</text>
+
+          <!-- Bottom measurement bar (narrow) + end ticks -->
+          <line class="funnel-bar funnel-bar--bot" x1="170" y1="380" x2="250" y2="380"/>
+          <line class="funnel-tick funnel-tick--bot" x1="170" y1="368" x2="170" y2="392"/>
+          <line class="funnel-tick funnel-tick--bot" x1="250" y1="368" x2="250" y2="392"/>
+
+          <!-- Subdivision ticks on bottom bar -->
+          <g class="funnel-subtick funnel-subtick--bot">
+            <line x1="186.7" y1="380" x2="186.7" y2="387"/>
+            <line x1="203.3" y1="380" x2="203.3" y2="387"/>
+            <line x1="220" y1="380" x2="220" y2="387"/>
+            <line x1="236.7" y1="380" x2="236.7" y2="387"/>
+          </g>
+
+          <!-- Side label, very subtle -->
+          <text class="funnel-text funnel-text--bot-label funnel-label" x="265" y="384" text-anchor="start">AI era</text>
+        </svg>
+      </div>
+
+      <div class="s-market__copy">
+        <p class="reveal-r r-d2">Organizations are adapting to AI. So are the markets that judge them. What used to take <strong>a week</strong> is now expected in <strong>hours</strong>.</p>
+        <p class="lead-close reveal-r r-d3">Matching this tempo is the new baseline. Standing still means <em>falling behind.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SLIDE 03 — AI ERA TIMELINE
+     ============================================================ -->
+<section class="slide s-market slide--top" id="s3">
+  <div class="slide__inner">
+    <div class="section-header reveal">
+      <span class="section-header__num">03</span>
+      <span class="section-header__line"></span>
+      <span>The context</span>
+    </div>
+
+    <h2 class="t-lg reveal r-d1">The market is <em>already moving.</em></h2>
+
+    <div class="kpi-grid">
+      <div class="kpi reveal r-d2">
+        <div class="kpi__box" data-hoverable>
+          <div class="kpi__num"><span class="counter-target" data-target="78">0</span><span class="kpi__suffix">%</span></div>
+        </div>
+        <div class="kpi__caption">
+          <div class="kpi__title">Market adoption</div>
+          <p class="kpi__desc">Of organisations now use AI in at least one business function — up from 55% two years ago.</p>
+        </div>
+      </div>
+
+      <div class="kpi reveal r-d3">
+        <div class="kpi__box" data-hoverable>
+          <div class="kpi__num"><span class="counter-target" data-target="40">0</span><span class="kpi__suffix">%</span></div>
+        </div>
+        <div class="kpi__caption">
+          <div class="kpi__title">+ Output quality</div>
+          <p class="kpi__desc">Higher-quality output when consultants use GPT-4 on real tasks. Controlled study on 758 consultants.</p>
+        </div>
+      </div>
+
+      <div class="kpi reveal r-d4">
+        <div class="kpi__box" data-hoverable>
+          <div class="kpi__num"><span class="kpi__currency">$</span><span class="counter-target" data-target="3">0</span><span class="kpi__suffix">B</span></div>
+        </div>
+        <div class="kpi__caption">
+          <div class="kpi__title">Peer commitment</div>
+          <p class="kpi__desc">Accenture's three-year AI investment. The peer race is already underway.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-sources reveal r-d5">
+      <p><span class="kpi-sources__n">1</span> McKinsey &amp; Company, <em>"The state of AI: How organizations are rewiring to capture value,"</em> March 2025.</p>
+      <p><span class="kpi-sources__n">2</span> Dell'Acqua et al., <em>"Navigating the Jagged Technological Frontier,"</em> Harvard Business School Working Paper, BCG × Harvard × Wharton, Sept 2023.</p>
+      <p><span class="kpi-sources__n">3</span> Accenture, <em>"Accenture to Invest $3 Billion in AI to Accelerate Clients' Reinvention,"</em> press release, June 2023.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SLIDE 04 — WHY TOPO (sticky title + scroll-driven state swap)
+     ============================================================ -->
+<section class="redesign-wrap s-why" id="s4">
+  <!-- Internal snap stops: one for state A (top), one for state B (110vh in) -->
+  <div class="r-snap r-snap--a" aria-hidden="true"></div>
+  <div class="r-snap r-snap--b" aria-hidden="true"></div>
+  <div class="redesign-sticky">
+    <div class="redesign-inner">
+      <div class="section-header reveal">
+        <span class="section-header__num">04</span>
+        <span class="section-header__line"></span>
+        <span>Why Topo</span>
+      </div>
+
+      <h2 class="t-lg redesign-title reveal r-d1">Why Topo? Because we are the <em>hinge generation.</em></h2>
+
+      <div class="redesign-stage">
+        <!-- State A — hinge generation explanation + diamond diagram -->
+        <div class="redesign-state redesign-state--a in" data-state="a">
+          <div class="s-why__grid">
+            <div class="s-why__copy">
+              <p>Topo is a small team of young technical specialists who lived the AI shift mid-studies. <strong>Fundamental bases from the pre-AI era. AI tools applied since day one</strong> of our working careers.</p>
+              <p>That makes us a precise breaking point: we teach the tools from the inside out — not as wrappers — and we use them pragmatically, for concrete work results, without losing <em>sovereignty</em> over the knowledge underneath.</p>
+            </div>
+
+            <div class="s-why__diagram reveal-r r-d3">
+              <svg viewBox="0 0 720 460" class="hinge-svg" xmlns="http://www.w3.org/2000/svg" aria-label="Two crossing diamonds — fundamental bases and practical use — intersecting at Topo.">
+                <path class="hinge-rhom hinge-rhom--a" d="M150 230 L290 90 L430 230 L290 370 Z"/>
+                <path class="hinge-rhom hinge-rhom--b" d="M290 230 L430 90 L570 230 L430 370 Z"/>
+                <polygon class="hinge-core" points="290,230 360,160 430,230 360,300"/>
+                <text x="360" y="241" class="hinge-topo" text-anchor="middle">TOPO</text>
+                <g class="hinge-meta">
+                  <text x="150" y="44" class="hinge-num">01</text>
+                  <text x="150" y="68" class="hinge-label">Fundamental bases</text>
+                  <text x="150" y="430" class="hinge-sub">Pre-AI engineering</text>
+                </g>
+                <g class="hinge-meta hinge-meta--late">
+                  <text x="570" y="44" class="hinge-num" text-anchor="end">02</text>
+                  <text x="570" y="68" class="hinge-label" text-anchor="end">Practical use</text>
+                  <text x="570" y="430" class="hinge-sub" text-anchor="end">AI from day one</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- State B — the consultant card with embedded photo -->
+        <div class="redesign-state redesign-state--b" data-state="b">
+          <div class="s-why__bio s-why__bio--with-photo">
+            <div class="s-why__bio-photo">
+              <img src="mati.png" alt="Matías Capurro — founder of Topo"
+                   onerror="this.style.opacity='0';">
+            </div>
+            <div class="s-why__bio-content">
+              <div class="label">The consultant</div>
+              <div class="name">Matías Capurro</div>
+              <div class="role">Founder · Topo</div>
+              <ul class="s-why__cv">
+                <li><span class="cv-num">01</span><span><strong>Data Science</strong> — ITBA, Buenos Aires</span></li>
+                <li><span class="cv-num">02</span><span><strong>Backend Engineer</strong> — Agile Solutions</span></li>
+                <li><span class="cv-num">03</span><span><strong>Data Scientist</strong> — Club Atlético River Plate</span></li>
+                <li><span class="cv-num">04</span><span><strong>AI Systems &amp; RevOps</strong> — Topo</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="redesign-progress" aria-hidden="true">
+        <span>01 / 02</span>
+        <span class="redesign-progress__dots">
+          <span class="redesign-progress__dot active" data-dot="a"></span>
+          <span class="redesign-progress__dot" data-dot="b"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SLIDE 05 — Our take (sticky title + scroll-driven state swap, matching slide 04 format)
+     ============================================================ -->
+<section class="redesign-wrap" id="s5">
+  <!-- Internal snap stops: one for state A (top), one for state B (110vh in) -->
+  <div class="r-snap r-snap--a" aria-hidden="true"></div>
+  <div class="r-snap r-snap--b" aria-hidden="true"></div>
+  <div class="redesign-sticky">
+    <div class="redesign-inner">
+      <div class="section-header reveal">
+        <span class="section-header__num">05</span>
+        <span class="section-header__line"></span>
+        <span>Our take</span>
+      </div>
+
+      <h2 class="t-lg redesign-title reveal r-d1">It's not a wrap, <em>it's a redesign.</em></h2>
+
+      <div class="redesign-stage">
+        <!-- State A — the redesign idea -->
+        <div class="redesign-state redesign-state--a in" data-state="a">
+          <div class="redesign-callout">
+            <p class="redesign-quote">
+              <span class="rq-line">At Topo we treat the AI revolution as a redesign of work itself.</span>
+              <span class="rq-line">The technology is the easy part.</span>
+              <span class="rq-line">The deeper shift is rebuilding each role around what humans and machines do best&nbsp;— <em>together.</em></span>
+            </p>
+          </div>
+        </div>
+
+        <!-- State B — the hybrid brain mechanic + diagram -->
+        <div class="redesign-state redesign-state--b" data-state="b">
+          <p>That's why we built what we call the <strong>hybrid employee brain.</strong> Before bringing AI into a workflow, we map the work itself: where the machine is better, where the human is better, where they hand off. The result is a system with clear roles — and output that's sharper because each side is doing what it does best.</p>
+
+          <div class="hb-diagram" aria-label="Hybrid brain workflow">
+            <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg">
+              <!-- Cross-connections through the hub area -->
+              <g>
+                <line class="hb-cross" x1="450" y1="90"  x2="450" y2="310"/>
+                <line class="hb-cross" x1="692" y1="145" x2="208" y2="255"/>
+                <line class="hb-cross" x1="692" y1="255" x2="208" y2="145"/>
+              </g>
+
+              <!-- Radial hub lines (dashed, subtle) — drawn under the nodes -->
+              <g>
+                <line class="hb-hub-line" x1="450" y1="90"  x2="450" y2="200"/>
+                <line class="hb-hub-line" x1="692" y1="145" x2="450" y2="200"/>
+                <line class="hb-hub-line" x1="692" y1="255" x2="450" y2="200"/>
+                <line class="hb-hub-line" x1="450" y1="310" x2="450" y2="200"/>
+                <line class="hb-hub-line" x1="208" y1="255" x2="450" y2="200"/>
+                <line class="hb-hub-line" x1="208" y1="145" x2="450" y2="200"/>
+              </g>
+
+              <polygon class="hb-ring" points="450,90 692,145 692,255 450,310 208,255 208,145"/>
+
+              <!-- 3 clockwise particles + 1 counter-clockwise (cross-flow / feedback) -->
+              <circle class="hb-particle" r="4">
+                <animateMotion dur="22s" repeatCount="indefinite"
+                  path="M 450 90 L 692 145 L 692 255 L 450 310 L 208 255 L 208 145 Z"/>
+              </circle>
+              <circle class="hb-particle" r="4">
+                <animateMotion dur="22s" begin="-7.33s" repeatCount="indefinite"
+                  path="M 450 90 L 692 145 L 692 255 L 450 310 L 208 255 L 208 145 Z"/>
+              </circle>
+              <circle class="hb-particle" r="4">
+                <animateMotion dur="22s" begin="-14.67s" repeatCount="indefinite"
+                  path="M 450 90 L 692 145 L 692 255 L 450 310 L 208 255 L 208 145 Z"/>
+              </circle>
+              <circle class="hb-particle" r="3" opacity="0.5">
+                <animateMotion dur="28s" repeatCount="indefinite"
+                  path="M 450 90 L 208 145 L 208 255 L 450 310 L 692 255 L 692 145 Z"/>
+              </circle>
+
+              <!-- Central hub: Topo logo (3 outlined + 1 accent) -->
+              <g>
+                <rect x="432" y="182" width="16" height="16" fill="none" stroke="#1e1e1e" stroke-width="1.4"/>
+                <rect x="452" y="182" width="16" height="16" fill="none" stroke="#1e1e1e" stroke-width="1.4"/>
+                <rect x="432" y="202" width="16" height="16" fill="none" stroke="#1e1e1e" stroke-width="1.4"/>
+                <rect class="hb-hub-square--accent" x="452" y="202" width="16" height="16"/>
+                <text class="hb-hub-label" x="450" y="240">Hybrid brain</text>
+              </g>
+
+              <!-- Nodes (no number tags — non-sequential feel) -->
+              <!-- Frame (top) -->
+              <rect class="hb-node-h" x="422" y="62" width="56" height="56"/>
+              <text class="hb-role hb-role-h" x="450" y="92">H</text>
+              <text class="hb-label" x="450" y="48" text-anchor="middle">Frame</text>
+
+              <!-- Research (top-right) -->
+              <rect class="hb-node-ai" x="664" y="117" width="56" height="56"/>
+              <text class="hb-role hb-role-ai" x="692" y="147">AI</text>
+              <text class="hb-label" x="734" y="149" text-anchor="start">Research</text>
+
+              <!-- Decide (bottom-right) -->
+              <rect class="hb-node-h" x="664" y="227" width="56" height="56"/>
+              <text class="hb-role hb-role-h" x="692" y="257">H</text>
+              <text class="hb-label" x="734" y="259" text-anchor="start">Decide</text>
+
+              <!-- Draft (bottom) -->
+              <rect class="hb-node-ai" x="422" y="282" width="56" height="56"/>
+              <text class="hb-role hb-role-ai" x="450" y="312">AI</text>
+              <text class="hb-label" x="450" y="358" text-anchor="middle">Draft</text>
+
+              <!-- Review (bottom-left) -->
+              <rect class="hb-node-h" x="180" y="227" width="56" height="56"/>
+              <text class="hb-role hb-role-h" x="208" y="257">H</text>
+              <text class="hb-label" x="166" y="259" text-anchor="end">Review</text>
+
+              <!-- Refine (top-left) -->
+              <rect class="hb-node-ai" x="180" y="117" width="56" height="56"/>
+              <text class="hb-role hb-role-ai" x="208" y="147">AI</text>
+              <text class="hb-label" x="166" y="149" text-anchor="end">Refine</text>
+
+              <!-- Legend (top-right) -->
+              <g transform="translate(770, 22)">
+                <rect class="hb-node-h" x="0" y="-8" width="10" height="10" stroke-width="1.2"/>
+                <text class="hb-label" x="16" y="0" text-anchor="start" style="font-size: 8px; letter-spacing: 0.24em;">Human</text>
+                <rect class="hb-node-ai" x="68" y="-8" width="10" height="10" stroke-width="1.2"/>
+                <text class="hb-label" x="84" y="0" text-anchor="start" style="font-size: 8px; letter-spacing: 0.24em;">AI</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="redesign-progress" aria-hidden="true">
+        <span>01 / 02</span>
+        <span class="redesign-progress__dots">
+          <span class="redesign-progress__dot active" data-dot="a"></span>
+          <span class="redesign-progress__dot" data-dot="b"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HWRAP 1 — Model overview + Weekly classes intro panel (2 panels)
+     ============================================================ -->
+<section class="horizontal-wrap horizontal-wrap--2" id="hwrap1" data-zone="dark">
+  <div class="h-snap" aria-hidden="true"></div>
+  <div class="h-snap" aria-hidden="true"></div>
+  <div class="horizontal-sticky">
+    <div class="horizontal-track" id="htrack1">
+
+      <!-- Slide 07: The Model overview -->
+      <div class="h-slide s-model" id="s7">
+        <div class="h-slide__inner s-model__inner">
+          <div class="s-model__intro">
+            <div class="s-model__pretitle reveal">The product</div>
+            <h2 class="t-xl s-model__title reveal r-d1">The <em>Model.</em></h2>
+            <p class="s-model__sub reveal r-d2">Four components. Four weeks.</p>
+          </div>
+
+          <div class="model-grid">
+            <article class="model-card reveal r-d2" data-hoverable>
+              <div class="model-card__num">01</div>
+              <h3 class="model-card__name">Weekly live classes</h3>
+              <div class="model-card__meta">4 sessions</div>
+            </article>
+            <article class="model-card reveal r-d3" data-hoverable>
+              <div class="model-card__num">02</div>
+              <h3 class="model-card__name">AI Projection Sessions</h3>
+              <div class="model-card__meta">2 workshops</div>
+            </article>
+            <article class="model-card reveal r-d4" data-hoverable>
+              <div class="model-card__num">03</div>
+              <h3 class="model-card__name">Continuous channel</h3>
+              <div class="model-card__meta">8h / 5 days</div>
+            </article>
+            <article class="model-card reveal r-d5" data-hoverable>
+              <div class="model-card__num">04</div>
+              <h3 class="model-card__name">Modular automations</h3>
+              <div class="model-card__meta">15h / month</div>
+            </article>
+          </div>
+
+          <div class="model-cue reveal r-d5">
+            <span>Slide to zoom in</span>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 08: Classes (intro panel) -->
+      <div class="h-slide">
+        <div class="h-slide__inner h-slide__inner--center">
+          <div class="section-header" style="color: var(--d-text-3); margin-bottom: 40px; justify-content: center;">
+            <span class="section-header__num">06</span>
+            <span class="section-header__line" style="background: var(--d-border-2);"></span>
+            <span>Component 01</span>
+          </div>
+          <div class="h-slide__num" style="text-align: center;">01</div>
+          <h2 class="h-slide__name" style="text-align: center;">Weekly live classes.</h2>
+          <p class="h-slide__sub" style="text-align: center; max-width: 50ch; margin-left: auto; margin-right: auto;">The team learns AI in the context of their own work.</p>
+          <div class="h-slide__metric">4 sessions · 110 min each</div>
+          <div class="h-slide__cue">Scroll for the curriculum<span class="arrow-down">↓</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CURRICULUM — free vertical scroll, 4 class blocks
+     ============================================================ -->
+<section class="curriculum" id="curriculum" data-zone="dark">
+  <div class="curriculum__inner">
+    <header class="curriculum__header reveal">
+      <div class="curriculum__pretitle">Component 01 · Weekly classes</div>
+      <h2 class="curriculum__title">The <em>curriculum.</em></h2>
+      <p class="curriculum__sub">Four sessions. Each one builds the next.</p>
+    </header>
+
+    <article class="class-block reveal">
+      <div class="class-block__index">
+        <span class="class-week-eyebrow">Week</span>
+        <span class="class-week-num">01</span>
+        <span class="class-week-label">Landing</span>
+      </div>
+      <div class="class-block__content">
+        <h3 class="class-block__name">Landing, ecosystem and prompting fundamentals.</h3>
+        <p class="class-block__intro">The team meets AI on stable ground. What it is, what it does, where it fails — and how to bring it into professional work without breaking anything.</p>
+        <ol class="class-block__topics">
+          <li><strong>Program roadmap</strong> and the five layers of value the program delivers — person, work, team, firm, position.</li>
+          <li><strong>Current landscape</strong> — how top-tier consultancies are moving (internal assistants at McKinsey and BCG, the EU's own multilingual LLM), and where the field is heading next.</li>
+          <li><strong>What an AI actually is</strong> — token-by-token prediction, context window, hallucinations as a natural consequence.</li>
+          <li><strong>Ecosystem glossary</strong> — LLM, RAG, embedding, MCP, Skill, Project, Connector. Enough vocabulary to follow the conversation.</li>
+          <li><strong>Effective prompting</strong> — clarity, context, role, examples, step-by-step reasoning, XML tags. Live iteration on a real document.</li>
+          <li><strong>The hybrid brain and the anti-wrapper principle</strong> — designing flows before prompting, recognising what to build vs. what to buy.</li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="class-block reveal">
+      <div class="class-block__index">
+        <span class="class-week-eyebrow">Week</span>
+        <span class="class-week-num">02</span>
+        <span class="class-week-label">Your Claude</span>
+      </div>
+      <div class="class-block__content">
+        <h3 class="class-block__name">Personalisation and configuration.</h3>
+        <p class="class-block__intro">Each person moves from generic use to personalised setup. AI stops being an external tool and becomes part of how they work.</p>
+        <ol class="class-block__topics">
+          <li><strong>Deep prompting</strong> — advanced techniques to converse with Claude more efficiently.</li>
+          <li><strong>The three modes of Claude in depth</strong> — when to use Chat, when Cowork, when Code.</li>
+          <li><strong>Skills, Projects and persistent instructions</strong> — building a Claude personalised to each role.</li>
+          <li><strong>Artifacts, connectors and scheduled tasks</strong> — capabilities that reach beyond the chat.</li>
+          <li><strong>Guided configuration</strong> — each person builds their own Claude live during the class.</li>
+          <li><strong>Close and applied task</strong> — use the personalised configuration in real work the same week.</li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="class-block reveal">
+      <div class="class-block__index">
+        <span class="class-week-eyebrow">Week</span>
+        <span class="class-week-num">03</span>
+        <span class="class-week-label">Your assistant</span>
+      </div>
+      <div class="class-block__content">
+        <h3 class="class-block__name">Building the infrastructure.</h3>
+        <p class="class-block__intro">The team builds the infrastructure that turns Claude from a tab they visit into the place where their work lives. Memory, eyes and hands, governed by a principle of trust: Claude drafts, the human signs.</p>
+        <ol class="class-block__topics">
+          <li><strong>What an AI assistant is</strong> — the three pieces that compose it: memory, eyes, hands.</li>
+          <li><strong>Plugins and the Claude ecosystem</strong> — installable plugins, MCP servers, criteria for choosing what to install.</li>
+          <li><strong>The memory</strong> — organising work in Projects. Hub + spokes pattern: one Project for you, one per active engagement.</li>
+          <li><strong>The eyes — connecting Claude to Microsoft 365</strong> — full setup of the M365 connector walked through live. Permissions, scope, limits.</li>
+          <li><strong>The hands</strong> — scheduled tasks that work for you on their own cadence.</li>
+          <li><strong>All together</strong> — the 9am briefing end to end: memory, eyes and hands working in concert.</li>
+          <li><strong>Close and applied task</strong> — set up your assistant v0.1 and use it for one real working week.</li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="class-block reveal">
+      <div class="class-block__index">
+        <span class="class-week-eyebrow">Week</span>
+        <span class="class-week-num">04</span>
+        <span class="class-week-label">Masterclass</span>
+      </div>
+      <div class="class-block__content">
+        <h3 class="class-block__name">Applied research and data with AI.</h3>
+        <p class="class-block__intro">The densest week. A concrete toolkit at three levels — finding sources, synthesising, working with data — woven with the criteria for responsible use throughout.</p>
+        <ol class="class-block__topics">
+          <li><strong>Opening and delivery</strong> of the first automation built during the program.</li>
+          <li><strong>Finding sources with AI</strong> — Claude with web search plus the MCP research ecosystem: PapersFlow (474M+ papers), Consensus (220M+ peer-reviewed), Semantic Scholar, Crossref.</li>
+          <li><strong>Synthesising sources</strong> — NotebookLM as a parallel platform (grounded, zero hallucinations, traceable). Bridge pattern between NotebookLM and Claude.</li>
+          <li><strong>Working with data inside Claude</strong> — Code Interpreter (real Python sandbox), Claude for Excel reading and writing in real workbooks, live visualisations in conversation.</li>
+          <li><strong>Bulk classification with LLMs</strong> — the Carmen case end to end: massive base of startups classified live, dashboards over the results, reusable template.</li>
+          <li><strong>Close of the month</strong> — short balance of the Foundation, what stays running, residual support window for follow-up questions.</li>
+        </ol>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     HWRAP 2 — Projection + Channel + Automations (3 panels)
+     ============================================================ -->
+<section class="horizontal-wrap horizontal-wrap--2" id="hwrap2" data-zone="dark">
+  <div class="h-snap" aria-hidden="true"></div>
+  <div class="h-snap" aria-hidden="true"></div>
+  <div class="horizontal-sticky">
+    <div class="horizontal-track" id="htrack2">
+
+      <!-- Spacer panel: takeaway recap of the 4 weekly classes before sliding into Component 02 -->
+      <div class="h-slide h-slide--spacer" data-skip-dot>
+        <div class="h-slide__inner h-slide__inner--recap">
+          <div class="recap">
+            <div class="recap__header">
+              <span class="recap__eyebrow">Component 01 · Weekly classes</span>
+              <h3 class="recap__title">What stays after the <em>four weeks.</em></h3>
+            </div>
+            <div class="recap__grid">
+              <article class="recap-card">
+                <div class="recap-card__num">01</div>
+                <div class="recap-card__label">Landing</div>
+                <h4 class="recap-card__title">AI on stable ground.</h4>
+                <p class="recap-card__body">Shared vocabulary, prompting fluency, the hybrid-brain principle installed.</p>
+              </article>
+              <article class="recap-card">
+                <div class="recap-card__num">02</div>
+                <div class="recap-card__label">Your Claude</div>
+                <h4 class="recap-card__title">A personalised Claude per role.</h4>
+                <p class="recap-card__body">Skills, Projects and persistent instructions configured to each person's work.</p>
+              </article>
+              <article class="recap-card">
+                <div class="recap-card__num">03</div>
+                <div class="recap-card__label">Your assistant</div>
+                <h4 class="recap-card__title">A working AI assistant v0.1.</h4>
+                <p class="recap-card__body">Memory, eyes (M365) and hands (scheduled tasks) running in real workflows.</p>
+              </article>
+              <article class="recap-card">
+                <div class="recap-card__num">04</div>
+                <div class="recap-card__label">Masterclass</div>
+                <h4 class="recap-card__title">Research and data toolkit.</h4>
+                <p class="recap-card__body">Sources, synthesis, working with data and bulk classification — applied to real cases.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 09: AI Projection Sessions intro -->
+      <div class="h-slide">
+        <div class="h-slide__inner h-slide__inner--center">
+          <div class="section-header" style="color: var(--d-text-3); margin-bottom: 40px; justify-content: center;">
+            <span class="section-header__num">06</span>
+            <span class="section-header__line" style="background: var(--d-border-2);"></span>
+            <span>Component 02</span>
+          </div>
+          <div class="h-slide__num" style="text-align: center;">02</div>
+          <h2 class="h-slide__name" style="text-align: center;">AI Projection Sessions.</h2>
+          <p class="h-slide__sub" style="text-align: center; max-width: 56ch; margin-left: auto; margin-right: auto;">Two strategic workshops. Output: the AI Transformation Roadmap.</p>
+          <div class="h-slide__metric">2 workshops · 60 min · facilitated</div>
+          <div class="h-slide__cue">Scroll for the sessions<span class="arrow-down">↓</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CURRICULUM 02 — AI Projection Sessions, free vertical scroll
+     ============================================================ -->
+<section class="curriculum" id="curriculum2" data-zone="dark">
+  <div class="curriculum__inner">
+    <header class="curriculum__header reveal">
+      <div class="curriculum__pretitle">Component 02 · AI Projection Sessions</div>
+      <h2 class="curriculum__title">The two <em>sessions.</em></h2>
+      <p class="curriculum__sub">Diagnostic first. Architecture second. Roadmap as the output.</p>
+    </header>
+
+    <article class="class-block reveal">
+      <div class="class-block__index">
+        <span class="class-week-eyebrow">Session</span>
+        <span class="class-week-num">01</span>
+        <span class="class-week-label">Diagnostic · End of Week 02</span>
+      </div>
+      <div class="class-block__content">
+        <h3 class="class-block__name">Opening the roadmap — diagnostic.</h3>
+        <p class="class-block__intro">The first time Technopolis sees itself through an AI-first lens. Diagnostic → classification → prioritisation → commitments.</p>
+        <ol class="class-block__topics">
+          <li><strong>Mapping the workflow</strong> — how a project starts, what stages it has, where it ends. A collective current-state diagram drawn live by the team.</li>
+          <li><strong>Irreplaceable human value</strong> — each person names what they contribute that no AI can deliver. Sets the frontier and deactivates the "will it replace me?" anxiety.</li>
+          <li><strong>Manual processes → Horizon 1</strong> — obvious automation candidates surfaced, with name and ownership.</li>
+          <li><strong>Reshaped processes → Horizon 2</strong> — not the same work faster, but the work redrawn around AI.</li>
+          <li><strong>Missing capabilities → Horizon 3</strong> — what the firm cannot do today and would like to.</li>
+          <li><strong>First bottleneck selected</strong> — moves into the automation pipeline for Topo to build during the following weeks.</li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="class-block reveal">
+      <div class="class-block__index">
+        <span class="class-week-eyebrow">Session</span>
+        <span class="class-week-num">02</span>
+        <span class="class-week-label">Architecture · End of Week 04</span>
+      </div>
+      <div class="class-block__content">
+        <h3 class="class-block__name">Designing the plan — architecture and strategy.</h3>
+        <p class="class-block__intro">A forward-looking session about Technopolis as a firm. The mentorship is fuel; this session is the architecture built from it.</p>
+        <ol class="class-block__topics">
+          <li><strong>Updated current state</strong> — what shifted since Session 01.</li>
+          <li><strong>AI-augmented operating architecture</strong> — roles and where AI contributes in each, standard pipelines (research, report generation, client management), what's standardisable and what stays ad-hoc — the "systematised kitchen".</li>
+          <li><strong>Execution roadmap and change management</strong> — sequencing with dependencies, internal and external budget estimates, pilot-before-rollout patterns, foreseeable frictions (IT, licensing, client sensitivities).</li>
+          <li><strong>Ownership, control and AI governance</strong> — who custodies each piece, review cadence, use policies, disclosure standards for institutional clients.</li>
+          <li><strong>State-of-the-art vision at 6 and 12 months</strong> — grounded in what was just designed, not aspirational. The section Carmen takes to internal budget and, eventually, to peers in other offices.</li>
+        </ol>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================
+     HWRAP 3 — Roadmap workflow recap + Channel + Automations (3 panels)
+     ============================================================ -->
+<section class="horizontal-wrap horizontal-wrap--2" id="hwrap3" data-zone="dark">
+  <div class="h-snap" aria-hidden="true"></div>
+  <div class="h-snap" aria-hidden="true"></div>
+  <div class="horizontal-sticky">
+    <div class="horizontal-track" id="htrack3">
+
+      <!-- Roadmap workflow recap panel (spacer for entry slide-in) -->
+      <div class="h-slide h-slide--spacer" data-skip-dot>
+        <div class="h-slide__inner h-slide__inner--recap">
+          <div class="roadmap">
+            <div class="roadmap__header">
+              <span class="roadmap__eyebrow">Component 02 · Output</span>
+              <h3 class="roadmap__title">An <em>AI Transformation Roadmap.</em></h3>
+              <p class="roadmap__sub">Example shape — every idea placed in one of three horizons.</p>
+            </div>
+
+            <svg class="roadmap__svg" viewBox="0 0 1280 360" xmlns="http://www.w3.org/2000/svg">
+              <!-- Connecting lines from horizon outputs to the central Roadmap -->
+              <path class="rm-link" d="M 200 220 Q 200 280 640 290"/>
+              <path class="rm-link" d="M 640 220 L 640 290"/>
+              <path class="rm-link" d="M 1080 220 Q 1080 280 640 290"/>
+
+              <!-- HORIZON 01 -->
+              <g class="rm-node rm-node--h">
+                <rect x="60" y="40" width="280" height="180" />
+                <text x="200" y="70" text-anchor="middle" class="rm-eyebrow">Horizon 01</text>
+                <text x="200" y="106" text-anchor="middle" class="rm-name">Automatize</text>
+                <line x1="100" y1="124" x2="300" y2="124" class="rm-divider"/>
+                <text x="100" y="148" class="rm-item">· Literature review</text>
+                <text x="100" y="170" class="rm-item">· Bulk classification</text>
+                <text x="100" y="192" class="rm-item">· Briefing templates</text>
+              </g>
+
+              <!-- HORIZON 02 -->
+              <g class="rm-node rm-node--h">
+                <rect x="500" y="40" width="280" height="180" />
+                <text x="640" y="70" text-anchor="middle" class="rm-eyebrow">Horizon 02</text>
+                <text x="640" y="106" text-anchor="middle" class="rm-name">Reshape</text>
+                <line x1="540" y1="124" x2="740" y2="124" class="rm-divider"/>
+                <text x="540" y="148" class="rm-item">· AI-augmented report gen</text>
+                <text x="540" y="170" class="rm-item">· Hybrid review flow</text>
+                <text x="540" y="192" class="rm-item">· Research delivery redrawn</text>
+              </g>
+
+              <!-- HORIZON 03 -->
+              <g class="rm-node rm-node--h">
+                <rect x="940" y="40" width="280" height="180" />
+                <text x="1080" y="70" text-anchor="middle" class="rm-eyebrow">Horizon 03</text>
+                <text x="1080" y="106" text-anchor="middle" class="rm-name">Invent</text>
+                <line x1="980" y1="124" x2="1180" y2="124" class="rm-divider"/>
+                <text x="1080" y="148" text-anchor="middle" class="rm-item">Predictive deeptech</text>
+                <text x="1080" y="170" text-anchor="middle" class="rm-item">discovery — new</text>
+                <text x="1080" y="192" text-anchor="middle" class="rm-item">capability altogether</text>
+              </g>
+
+              <!-- ROADMAP central -->
+              <g class="rm-node rm-node--final">
+                <rect x="440" y="280" width="400" height="60"/>
+                <text x="640" y="310" text-anchor="middle" class="rm-name rm-name--final">AI Transformation Roadmap</text>
+                <text x="640" y="328" text-anchor="middle" class="rm-meta">living · defensible · reusable</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 10: Channel intro -->
+      <div class="h-slide">
+        <div class="h-slide__inner h-slide__inner--center">
+          <div class="section-header" style="color: var(--d-text-3); margin-bottom: 40px; justify-content: center;">
+            <span class="section-header__num">06</span>
+            <span class="section-header__line" style="background: var(--d-border-2);"></span>
+            <span>Component 03</span>
+          </div>
+          <div class="h-slide__num" style="text-align: center;">03</div>
+          <h2 class="h-slide__name" style="text-align: center;">Continuous support channel.</h2>
+          <p class="h-slide__sub" style="text-align: center; max-width: 56ch; margin-left: auto; margin-right: auto;">A dedicated channel. Same-day response. The chain stays warm between classes.</p>
+          <div class="h-slide__metric">8 hours · 5 days · CET</div>
+          <div class="h-slide__cue">Scroll for the channel<span class="arrow-down">↓</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CURRICULUM 03 — Channel detail (WhatsApp mockup)
+     ============================================================ -->
+<section class="curriculum curriculum--short" id="curriculum3" data-zone="dark">
+  <div class="curriculum__inner">
+    <header class="curriculum__header reveal">
+      <div class="curriculum__pretitle">Component 03 · Continuous channel</div>
+      <h2 class="curriculum__title">Always <em>warm.</em></h2>
+      <p class="curriculum__sub">A dedicated thread between the team and the consultant. Same-day reply committed.</p>
+    </header>
+
+    <div class="channel-detail reveal">
+      <div class="channel-detail__copy">
+        <div class="channel-detail__pretitle">Between classes</div>
+        <h3 class="channel-detail__title">A WhatsApp thread that doesn't sleep.</h3>
+        <p class="channel-detail__body">Any question — a stuck prompt, a wobbly automation, a tactical second opinion — drops into a single shared thread. Topo replies the same day, business hours, five days a week. When written exchanges get long, a short call replaces them.</p>
+        <ul class="channel-detail__bullets">
+          <li><span class="cd-num">01</span><span><strong>Same-day reply.</strong> Any inbound query, same business day.</span></li>
+          <li><span class="cd-num">02</span><span><strong>Scales to call.</strong> 2–3 exchanges deep, a short call is scheduled.</span></li>
+          <li><span class="cd-num">03</span><span><strong>One thread, full team.</strong> Everyone sees, everyone learns from each question.</span></li>
+        </ul>
+      </div>
+
+      <div class="channel-detail__mockup">
+        <div class="wa-frame">
+          <div class="wa-header">
+            <div class="wa-avatar">
+              <div class="wa-avatar__dot"></div>
+              <span class="wa-avatar__init">T</span>
+            </div>
+            <div class="wa-meta">
+              <div class="wa-meta__name">Topo · Matías</div>
+              <div class="wa-meta__status">online</div>
+            </div>
+          </div>
+          <div class="wa-thread">
+            <div class="wa-msg wa-msg--in">
+              <p>Quick one — Claude is hallucinating dates on a research brief. Tried tagging the year explicitly but still drifts. Best practice?</p>
+              <span class="wa-time">09:14</span>
+            </div>
+            <div class="wa-msg wa-msg--out">
+              <p>Got it. Don't tell it the year — give it the source PDF in the context. Want me to record the fix as a small skill?</p>
+              <span class="wa-time">09:21</span>
+            </div>
+            <div class="wa-msg wa-msg--in">
+              <p>Yes — same problem next week with the EU briefings, easier to reuse.</p>
+              <span class="wa-time">09:23</span>
+            </div>
+            <div class="wa-msg wa-msg--out">
+              <p>Done. Pushing the skill to the shared Project, walkthrough video in 20 minutes.</p>
+              <span class="wa-time">09:24</span>
+            </div>
+            <div class="wa-msg wa-msg--typing">
+              <span class="wa-dot"></span><span class="wa-dot"></span><span class="wa-dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HWRAP 4 — Capacity chart recap + Automations (2 panels)
+     ============================================================ -->
+<section class="horizontal-wrap horizontal-wrap--2" id="hwrap4" data-zone="dark">
+  <div class="h-snap" aria-hidden="true"></div>
+  <div class="h-snap" aria-hidden="true"></div>
+  <div class="horizontal-sticky">
+    <div class="horizontal-track" id="htrack4">
+
+      <!-- Big capacity chart recap panel (spacer for entry slide-in) -->
+      <div class="h-slide h-slide--spacer" data-skip-dot>
+        <div class="h-slide__inner h-slide__inner--recap">
+          <div class="big-chart">
+            <div class="big-chart__header">
+              <span class="big-chart__eyebrow">Component 03 · Output</span>
+              <h3 class="big-chart__title">Team capacity over the <em>four weeks.</em></h3>
+              <div class="big-chart__legend">
+                <span class="l-dim"><span class="line-marker"></span>Without channel</span>
+                <span class="l-topo"><span class="line-marker"></span>With channel · 8/5</span>
+              </div>
+            </div>
+            <svg class="big-chart__svg" viewBox="0 0 1200 460" xmlns="http://www.w3.org/2000/svg">
+              <!-- Axes -->
+              <line x1="100" y1="380" x2="1140" y2="380" stroke="rgba(245,243,240,0.12)" stroke-width="1"/>
+              <line x1="100" y1="40" x2="100" y2="380" stroke="rgba(245,243,240,0.08)" stroke-width="1"/>
+
+              <g font-family="'IBM Plex Mono', monospace" font-size="10" letter-spacing="2" fill="#6B6660">
+                <text x="60" y="60" text-anchor="end">HIGH</text>
+                <text x="60" y="384" text-anchor="end">LOW</text>
+              </g>
+
+              <!-- Class markers on the X-axis -->
+              <g fill="#CC7C5E">
+                <circle cx="270" cy="380" r="4"/>
+                <circle cx="510" cy="380" r="4"/>
+                <circle cx="770" cy="380" r="4"/>
+                <circle cx="1030" cy="380" r="4"/>
+              </g>
+              <g font-family="'IBM Plex Mono', monospace" font-size="10" letter-spacing="2.4" fill="#A39E97">
+                <text x="270" y="412" text-anchor="middle">CLASS 01</text>
+                <text x="510" y="412" text-anchor="middle">CLASS 02</text>
+                <text x="770" y="412" text-anchor="middle">CLASS 03</text>
+                <text x="1030" y="412" text-anchor="middle">CLASS 04</text>
+              </g>
+
+              <!-- Without channel: dashed, stays low -->
+              <path d="M 100,340 Q 180,330 270,305 Q 380,318 510,285 Q 620,300 770,265 Q 880,280 1030,250 Q 1100,260 1140,260"
+                fill="none" stroke="#A39E97" stroke-width="1.8" stroke-dasharray="5 5"
+                stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- With channel: solid, climbs faster -->
+              <path d="M 100,340 Q 180,320 270,290 Q 380,235 510,180 Q 620,135 770,90 Q 880,60 1030,42 Q 1100,32 1140,28"
+                fill="none" stroke="#CC7C5E" stroke-width="2.6"
+                stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- End-point annotations -->
+              <circle cx="1140" cy="260" r="3" fill="#A39E97"/>
+              <circle cx="1140" cy="28" r="3" fill="#CC7C5E"/>
+            </svg>
+            <p class="big-chart__caption">The chain stays warm: each class compounds because questions get answered between sessions.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 11: Automations -->
+      <div class="h-slide">
+        <div class="h-slide__inner h-slide__inner--center">
+          <div class="section-header" style="color: var(--d-text-3); margin-bottom: 40px; justify-content: center;">
+            <span class="section-header__num">06</span>
+            <span class="section-header__line" style="background: var(--d-border-2);"></span>
+            <span>Component 04</span>
+          </div>
+          <div class="h-slide__num" style="text-align: center;">04</div>
+          <h2 class="h-slide__name" style="text-align: center;">Modular automations.</h2>
+          <p class="h-slide__sub" style="text-align: center; max-width: 56ch; margin-left: auto; margin-right: auto;">The team identifies a bottleneck. Topo writes the automation in the background.</p>
+          <div class="h-slide__metric">Up to 15h / month</div>
+          <div class="h-slide__cue">Scroll for the flow<span class="arrow-down">↓</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CURRICULUM 04 — Automations, brief + bottleneck unblock visual
+     ============================================================ -->
+<section class="curriculum curriculum--short" id="curriculum4" data-zone="dark">
+  <div class="curriculum__inner">
+    <header class="curriculum__header reveal">
+      <div class="curriculum__pretitle">Component 04 · Modular automations</div>
+      <h2 class="curriculum__title">Bottlenecks, <em>unblocked.</em></h2>
+      <p class="curriculum__sub">A standing plus from the consultant — quietly, in the background.</p>
+    </header>
+
+    <div class="auto-detail reveal">
+      <div class="auto-detail__copy">
+        <p class="auto-detail__lead">When the team hits a wall — a process that should be five minutes and takes a day — Topo writes the automation. No new tools to install. No code on the team.</p>
+        <p class="auto-detail__body">Modular: each automation does one thing, lives inside the existing M365 + Claude Enterprise stack, and is owned by Technopolis from day one.</p>
+      </div>
+
+      <div class="auto-detail__viz">
+        <svg class="bottleneck-viz" viewBox="0 0 1200 360" xmlns="http://www.w3.org/2000/svg" aria-label="A bottleneck of converging streams is unblocked by an automation, restoring parallel flow.">
+          <!-- LEFT — incoming parallel streams -->
+          <g class="bn-streams bn-streams--in">
+            <path d="M 40 70  Q 220 70 360 180"/>
+            <path d="M 40 125 Q 220 125 360 180"/>
+            <path d="M 40 180 L 360 180"/>
+            <path d="M 40 235 Q 220 235 360 180"/>
+            <path d="M 40 290 Q 220 290 360 180"/>
+          </g>
+
+          <!-- BOTTLENECK pinch (visualised as a tight throat) -->
+          <line class="bn-throat" x1="360" y1="180" x2="540" y2="180"/>
+
+          <!-- AUTOMATION node — the square Topo plants at the chokepoint -->
+          <g class="bn-node">
+            <rect x="568" y="148" width="64" height="64"/>
+            <line x1="582" y1="180" x2="618" y2="180" class="bn-node-mark"/>
+            <line x1="600" y1="162" x2="600" y2="198" class="bn-node-mark"/>
+          </g>
+          <text class="bn-label" x="600" y="240" text-anchor="middle">AUTOMATION</text>
+
+          <!-- AFTER throat — opens up again -->
+          <line class="bn-throat" x1="660" y1="180" x2="840" y2="180"/>
+
+          <!-- RIGHT — outgoing parallel streams -->
+          <g class="bn-streams bn-streams--out">
+            <path d="M 840 180 Q 980 70 1160 70"/>
+            <path d="M 840 180 Q 980 125 1160 125"/>
+            <path d="M 840 180 L 1160 180"/>
+            <path d="M 840 180 Q 980 235 1160 235"/>
+            <path d="M 840 180 Q 980 290 1160 290"/>
+          </g>
+
+          <!-- Moving particles to convey flow -->
+          <circle r="3" fill="#CC7C5E" class="bn-particle">
+            <animateMotion dur="3.6s" repeatCount="indefinite" path="M 40 70 Q 220 70 360 180 L 840 180 Q 980 70 1160 70"/>
+          </circle>
+          <circle r="3" fill="#CC7C5E" class="bn-particle">
+            <animateMotion dur="3.6s" begin="0.7s" repeatCount="indefinite" path="M 40 235 Q 220 235 360 180 L 840 180 Q 980 235 1160 235"/>
+          </circle>
+          <circle r="3" fill="#CC7C5E" class="bn-particle">
+            <animateMotion dur="3.6s" begin="1.4s" repeatCount="indefinite" path="M 40 125 Q 220 125 360 180 L 840 180 Q 980 290 1160 290"/>
+          </circle>
+          <circle r="3" fill="#CC7C5E" class="bn-particle">
+            <animateMotion dur="3.6s" begin="2.1s" repeatCount="indefinite" path="M 40 290 Q 220 290 360 180 L 840 180 L 1160 180"/>
+          </circle>
+
+          <!-- Labels -->
+          <text class="bn-axis" x="40" y="335">REPETITIVE WORK</text>
+          <text class="bn-axis" x="1160" y="335" text-anchor="end">FREED CAPACITY</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SYNTHESIS — Dramatic interstitial bridging model → takeaway
+     ============================================================ -->
+<section class="synthesis" id="synthesis" data-zone="dark">
+  <div class="synthesis__sticky">
+    <canvas id="synth-canvas"></canvas>
+    <div class="synthesis__inner">
+      <div class="synthesis__pretitle reveal">Four weeks · Four components</div>
+      <h2 class="synthesis__title reveal r-d1">
+        Entering the AI <em>Era.</em>
+      </h2>
+      <p class="synthesis__sub reveal r-d2">Four weeks of practice. A firm that operates differently.</p>
+      <div class="synthesis__viz reveal r-d3">
+        <svg viewBox="0 0 360 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g class="synth-blocks">
+            <rect x="60"  y="18" width="24" height="24"/>
+            <rect x="118" y="18" width="24" height="24"/>
+            <rect x="176" y="18" width="24" height="24"/>
+            <rect x="234" y="18" width="24" height="24"/>
+          </g>
+          <line class="synth-baseline" x1="60" y1="48" x2="258" y2="48"/>
+        </svg>
+      </div>
+      <div class="synthesis__cue reveal r-d4">
+        <span>Keep scrolling</span>
+        <span class="synthesis__arrow">↓</span>
+      </div>
+    </div>
+    <!-- Radial reveal mask: grows from center, eating the dark area and exposing the light layer behind -->
+    <div class="synthesis__mask" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SLIDE 12 — WHAT TECHNOPOLIS TAKES AWAY (back to light)
+     ============================================================ -->
+<section class="slide s-takeaway slide--top" id="s12">
+  <div class="slide__inner">
+    <div class="section-header reveal">
+      <span class="section-header__num">07</span>
+      <span class="section-header__line"></span>
+      <span>What Technopolis takes away</span>
+    </div>
+    <h2 class="t-lg reveal r-d1">Five layers of <em>value.</em></h2>
+
+    <div class="s-takeaway__grid">
+      <div class="layers-table">
+        <div class="layer-row reveal r-d2" data-layer="0" data-hoverable>
+          <div class="layer-row__label">The person</div>
+          <p class="layer-row__body">An AI assistant configured to each role.</p>
+        </div>
+        <div class="layer-row reveal r-d3" data-layer="1" data-hoverable>
+          <div class="layer-row__label">The work</div>
+          <p class="layer-row__body">Manual → automated on at least one real project.</p>
+        </div>
+        <div class="layer-row reveal r-d4" data-layer="2" data-hoverable>
+          <div class="layer-row__label">The team</div>
+          <p class="layer-row__body">A common AI language inside the group.</p>
+        </div>
+        <div class="layer-row reveal r-d5" data-layer="3" data-hoverable>
+          <div class="layer-row__label">The firm</div>
+          <p class="layer-row__body">An AI Transformation Roadmap as a living document.</p>
+        </div>
+        <div class="layer-row reveal r-d6" data-layer="4" data-hoverable>
+          <div class="layer-row__label">The market</div>
+          <p class="layer-row__body">Early-mover advantage that compounds.</p>
+        </div>
+      </div>
+
+      <div class="matryoshka reveal-r r-d3">
+        <svg class="matryoshka__svg" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Outer → inner, but z-stacked so inner is on top -->
+          <rect class="matryoshka-ring" data-layer="4" x="20"  y="20"  width="340" height="340"/>
+          <rect class="matryoshka-ring" data-layer="3" x="55"  y="55"  width="270" height="270"/>
+          <rect class="matryoshka-ring" data-layer="2" x="90"  y="90"  width="200" height="200"/>
+          <rect class="matryoshka-ring" data-layer="1" x="125" y="125" width="130" height="130"/>
+          <rect class="matryoshka-ring" data-layer="0" x="160" y="160" width="60"  height="60"/>
+          <!-- Layer labels — always resting on top of the active ring's upper edge -->
+          <text class="matryoshka-tag" data-tag="0" x="190" y="154" text-anchor="middle">PERSON</text>
+          <text class="matryoshka-tag" data-tag="1" x="190" y="119" text-anchor="middle">WORK</text>
+          <text class="matryoshka-tag" data-tag="2" x="190" y="84"  text-anchor="middle">TEAM</text>
+          <text class="matryoshka-tag" data-tag="3" x="190" y="49"  text-anchor="middle">FIRM</text>
+          <text class="matryoshka-tag" data-tag="4" x="190" y="14"  text-anchor="middle">MARKET</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SLIDE 13 — CLOSE
+     ============================================================ -->
+<section class="slide s-close" id="s13" data-zone="dark">
+  <canvas id="close-canvas"></canvas>
+
+  <div class="slide__inner s-close__inner">
+    <a href="#s1" class="logo s-close__brand reveal" data-hoverable>
+      <div class="logo__squares">
+        <div class="logo__square"></div>
+        <div class="logo__square"></div>
+        <div class="logo__square"></div>
+        <div class="logo__square"></div>
+      </div>
+      <span class="logo__text">Topo</span>
+    </a>
+
+    <div class="s-close__rule reveal r-d2"></div>
+
+    <p class="s-close__tagline reveal r-d2">
+      Your company connected <em>end to end.</em>
+    </p>
+
+    <div class="s-close__rule reveal r-d3"></div>
+
+    <div class="s-close__signoff reveal r-d4">
+      <div class="s-close__name">Matías Capurro <span class="s-close__role">· Founder, Topo</span></div>
+      <div class="s-close__contact-line">matiascapurro@topodata.io  ·  www.topodata.io</div>
+    </div>
+
+    <a href="#s1" class="s-close__restart reveal r-d5" data-hoverable>
+      <span class="s-close__restart-arrow">↑</span>
+      <span>Back to the start</span>
+    </a>
+  </div>
+
+  <div class="s-close__footer">
+    <span>Confidential — for Technopolis Group only · May 2026</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script>
+/* Tiny "ready" helper — runs fn immediately if the gate is already unlocked,
+   otherwise defers until the 'topo-unlock' event fires. */
+window.__topoReady = function(fn){
+  if (!document.body.classList.contains('locked')) fn();
+  else document.addEventListener('topo-unlock', fn, { once: true });
+};
+
+/* Auth gate — restricted access */
+(function(){
+  const STORAGE_KEY = 'topo-tg-access';
+  const EXPECTED = atob('dG9wby10ZWNobm9wb2xpcw=='); // "topo-technopolis"
+  const gate = document.getElementById('auth-gate');
+  const form = document.getElementById('auth-form');
+  const input = document.getElementById('auth-pass');
+  const errorBox = document.getElementById('auth-error');
+  if (!gate || !form || !input) return;
+
+  function unlock(){
+    gate.classList.add('unlocked');
+    document.body.classList.remove('locked');
+    setTimeout(() => { gate.style.display = 'none'; }, 750);
+    document.dispatchEvent(new CustomEvent('topo-unlock'));
+  }
+
+  if (localStorage.getItem(STORAGE_KEY) === '1') {
+    gate.style.display = 'none';
+    return;
+  }
+
+  document.body.classList.add('locked');
+  setTimeout(() => input.focus(), 700);
+
+  function showError(msg){
+    errorBox.textContent = msg;
+    errorBox.classList.add('visible');
+    gate.classList.add('shake');
+    setTimeout(() => gate.classList.remove('shake'), 500);
+    setTimeout(() => {
+      errorBox.classList.remove('visible');
+      setTimeout(() => errorBox.textContent = '', 300);
+    }, 2500);
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = input.value.trim().toLowerCase();
+    if (!v) { showError('Enter the access key.'); return; }
+    if (v === EXPECTED) {
+      localStorage.setItem(STORAGE_KEY, '1');
+      unlock();
+    } else {
+      showError('Access key incorrect. Try again.');
+      input.select();
+    }
+  });
+})();
+
+/* Auth gate canvas — subtle Perlin field backdrop */
+(function(){
+  const canvas = document.getElementById('auth-canvas');
+  if (!canvas || document.getElementById('auth-gate').style.display === 'none') return;
+  const ctx = canvas.getContext('2d');
+  let W=0, H=0, dpr=Math.min(window.devicePixelRatio||1, 2);
+  let particles = [];
+  let t = 0;
+  function hash(x,y){ const s=Math.sin(x*12.9898+y*78.233)*43758.5453; return s-Math.floor(s); }
+  function sm(v){ return v*v*(3-2*v); }
+  function n2(x,y){
+    const xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi;
+    const tl=hash(xi,yi), tr=hash(xi+1,yi), bl=hash(xi,yi+1), br=hash(xi+1,yi+1);
+    const u=sm(xf), v=sm(yf);
+    return (tl*(1-u)+tr*u)*(1-v) + (bl*(1-u)+br*u)*v;
+  }
+  function resize(){
+    const p = canvas.parentElement;
+    const r = p.getBoundingClientRect();
+    W = r.width; H = r.height;
+    if (W < 2 || H < 2) return;
+    canvas.width = W*dpr; canvas.height = H*dpr;
+    canvas.style.width = W+'px'; canvas.style.height = H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    particles = [];
+    const count = Math.floor((W*H)/4500);
+    for (let i=0; i<count; i++){
+      particles.push({
+        x: Math.random()*W, y: Math.random()*H, px:0, py:0,
+        v: 0.4 + Math.random()*0.8,
+        life: Math.random()*400, maxLife: 300 + Math.random()*500,
+        hue: Math.random() < 0.7 ? 'coral' : 'cream'
+      });
+    }
+    ctx.fillStyle = '#1E1E1E';
+    ctx.fillRect(0,0,W,H);
+  }
+  function step(){
+    t += 0.002;
+    ctx.fillStyle = 'rgba(30, 30, 30, 0.06)';
+    ctx.fillRect(0,0,W,H);
+    particles.forEach(p => {
+      p.px = p.x; p.py = p.y;
+      const n = n2(p.x*0.0025 + t, p.y*0.0025 + t*0.5);
+      const angle = n*Math.PI*4;
+      p.x += Math.cos(angle)*p.v;
+      p.y += Math.sin(angle)*p.v;
+      p.life++;
+      if (p.life > p.maxLife || p.x < -10 || p.x > W+10 || p.y < -10 || p.y > H+10){
+        p.x = Math.random()*W; p.y = Math.random()*H; p.px=p.x; p.py=p.y; p.life=0;
+      }
+      const lifeT = p.life/p.maxLife;
+      const alpha = Math.min(0.8, (1 - Math.abs(lifeT - 0.5)*2) * 0.9);
+      ctx.beginPath();
+      ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y);
+      if (p.hue === 'coral') ctx.strokeStyle = `rgba(204, 124, 94, ${alpha*0.6})`;
+      else ctx.strokeStyle = `rgba(242, 237, 231, ${alpha*0.18})`;
+      ctx.lineWidth = 0.6;
+      ctx.stroke();
+    });
+    if (!document.getElementById('auth-gate') || document.getElementById('auth-gate').style.display === 'none') return;
+    requestAnimationFrame(step);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  step();
+})();
+
+/* Loader — countdown only after the gate is unlocked */
+window.addEventListener('load', () => {
+  window.__topoReady(() => {
+    setTimeout(() => document.getElementById('loader').classList.add('done'), 3000);
+  });
+});
+
+/* Custom cursor */
+(function(){
+  const dot = document.querySelector('.cursor-dot');
+  const ring = document.querySelector('.cursor-ring');
+  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+  });
+  (function loop(){
+    rx += (mx - rx) * 0.2;
+    ry += (my - ry) * 0.2;
+    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+    requestAnimationFrame(loop);
+  })();
+  document.addEventListener('mouseover', e => {
+    if (e.target.closest('a, button, [data-hoverable], .model-card, .layer-row')) document.body.classList.add('is-hovering');
+  });
+  document.addEventListener('mouseout', e => {
+    if (e.target.closest('a, button, [data-hoverable], .model-card, .layer-row')) document.body.classList.remove('is-hovering');
+  });
+})();
+
+/* Reveal observer */
+(function(){
+  const els = document.querySelectorAll('.reveal, .reveal-l, .reveal-r, #era-track');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => io.observe(el));
+})();
+
+/* Redesign wraps — scroll-driven state crossfade (state A → B). Works for any .redesign-wrap. */
+(function(){
+  document.querySelectorAll('.redesign-wrap').forEach(setupRedesignWrap);
+
+  function setupRedesignWrap(wrap){
+    const stateA = wrap.querySelector('.redesign-state--a');
+    const stateB = wrap.querySelector('.redesign-state--b');
+    const dotA = wrap.querySelector('[data-dot="a"]');
+    const dotB = wrap.querySelector('[data-dot="b"]');
+    if (!stateA || !stateB) return;
+
+    let lastA = null;
+    function update(){
+      const rect = wrap.getBoundingClientRect();
+      const total = rect.height - innerHeight;
+      if (total <= 0) return;
+      const scrolled = Math.max(0, -rect.top);
+      const progress = Math.min(1, scrolled / total);
+
+      // Switch state at ~45% scroll progress through the wrap
+      const aActive = progress < 0.45;
+      if (aActive === lastA) return;
+      lastA = aActive;
+
+      stateA.classList.toggle('in', aActive);
+      stateA.classList.toggle('out', !aActive);
+      stateB.classList.toggle('in', !aActive);
+
+      if (dotA) dotA.classList.toggle('active', aActive);
+      if (dotB) dotB.classList.toggle('active', !aActive);
+    }
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update, { passive: true });
+    update();
+  }
+})();
+
+/* Progress bar + dark zone toggle + nav counter */
+(function(){
+  const progress = document.getElementById('progress');
+  const navProgress = document.getElementById('nav-progress');
+  const verticalSlides = document.querySelectorAll('.slide, .redesign-wrap');
+  const darkZones = document.querySelectorAll('[data-zone="dark"]');
+  const intro = document.getElementById('s1');
+
+  function update(){
+    const top = window.scrollY;
+    const docH = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (top / docH * 100) + '%';
+
+    // dark zone toggle (when any dark zone is in viewport center)
+    let inDark = false;
+    darkZones.forEach(z => {
+      const r = z.getBoundingClientRect();
+      if (r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5) inDark = true;
+    });
+    document.body.classList.toggle('in-dark', inDark);
+
+    // intro slide flag — hides nav meta while on slide 1
+    if (intro){
+      const r = intro.getBoundingClientRect();
+      const onIntro = r.bottom > innerHeight * 0.45;
+      document.body.classList.toggle('on-intro', onIntro);
+    }
+
+    // Bridge zones: curriculums, synthesis, recap spacers inside hwraps
+    // → hide the slide counter to avoid showing ambiguous numbers during transitions.
+    let inBridge = false;
+    ['synthesis', 'curriculum', 'curriculum2', 'curriculum3', 'curriculum4'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5) inBridge = true;
+    });
+    // Spacer panels inside hwraps count as bridges while they're the active panel.
+    ['hwrap2', 'hwrap3', 'hwrap4'].forEach(id => {
+      const wrap = document.getElementById(id);
+      if (!wrap) return;
+      const r = wrap.getBoundingClientRect();
+      if (r.top > 0 || r.bottom <= innerHeight) return;
+      const total = wrap.offsetHeight - innerHeight;
+      if (total <= 0) return;
+      const t = Math.max(0, Math.min(1, -r.top / total));
+      const slides = wrap.querySelectorAll('.h-slide');
+      const idx = Math.min(slides.length - 1, Math.floor(t * (slides.length - 0.001)));
+      if (slides[idx] && slides[idx].hasAttribute('data-skip-dot')) inBridge = true;
+    });
+    document.body.classList.toggle('in-bridge', inBridge);
+
+    // slide counter (best-effort across vertical + horizontal slides)
+    let current = 1;
+    verticalSlides.forEach((s, i) => {
+      const r = s.getBoundingClientRect();
+      if (r.top <= innerHeight * 0.45 && r.bottom > innerHeight * 0.45) {
+        const id = s.id.replace('s', '');
+        current = parseInt(id, 10) || current;
+      }
+    });
+    // Within horizontal zones / curriculum, map slide numbers
+    const hwrap1 = document.getElementById('hwrap1');
+    const curriculum = document.getElementById('curriculum');
+    const hwrap2 = document.getElementById('hwrap2');
+    if (hwrap1){
+      const r = hwrap1.getBoundingClientRect();
+      if (r.top <= 0 && r.bottom > innerHeight) {
+        const progress = Math.max(0, Math.min(1, -r.top / (hwrap1.offsetHeight - innerHeight)));
+        current = 7 + Math.floor(progress * 1.999); // 7 (Model) or 8 (Classes)
+      }
+    }
+    if (curriculum){
+      const r = curriculum.getBoundingClientRect();
+      if (r.top <= innerHeight * 0.45 && r.bottom > innerHeight * 0.45) {
+        current = 8; // still under Weekly classes
+      }
+    }
+    if (hwrap2){
+      const r = hwrap2.getBoundingClientRect();
+      if (r.top <= 0 && r.bottom > innerHeight) {
+        const progress = Math.max(0, Math.min(1, -r.top / (hwrap2.offsetHeight - innerHeight)));
+        // 2 slides in hwrap2: spacer (still 08, recap of classes) + Projection (09)
+        const slot = Math.min(1, Math.floor(progress * 1.999));
+        current = slot === 0 ? 8 : 9;
+      }
+    }
+    const curriculum2 = document.getElementById('curriculum2');
+    if (curriculum2){
+      const r = curriculum2.getBoundingClientRect();
+      if (r.top <= innerHeight * 0.45 && r.bottom > innerHeight * 0.45) {
+        current = 9; // inside curriculum2 = still Projection Sessions
+      }
+    }
+    const hwrap3 = document.getElementById('hwrap3');
+    if (hwrap3){
+      const r = hwrap3.getBoundingClientRect();
+      if (r.top <= 0 && r.bottom > innerHeight) {
+        const progress = Math.max(0, Math.min(1, -r.top / (hwrap3.offsetHeight - innerHeight)));
+        // 2 slides in hwrap3: spacer (still 09 — roadmap recap) + Channel intro (10)
+        const slot = Math.min(1, Math.floor(progress * 1.999));
+        current = slot === 0 ? 9 : 10;
+      }
+    }
+    const curriculum3 = document.getElementById('curriculum3');
+    if (curriculum3){
+      const r = curriculum3.getBoundingClientRect();
+      if (r.top <= innerHeight * 0.45 && r.bottom > innerHeight * 0.45) {
+        current = 10; // inside curriculum3 = still Channel
+      }
+    }
+    const hwrap4 = document.getElementById('hwrap4');
+    if (hwrap4){
+      const r = hwrap4.getBoundingClientRect();
+      if (r.top <= 0 && r.bottom > innerHeight) {
+        const progress = Math.max(0, Math.min(1, -r.top / (hwrap4.offsetHeight - innerHeight)));
+        // 2 slides in hwrap4: spacer (chart recap, still 10) + Automations (11)
+        const slot = Math.min(1, Math.floor(progress * 1.999));
+        current = slot === 0 ? 10 : 11;
+      }
+    }
+    const curriculum4 = document.getElementById('curriculum4');
+    if (curriculum4){
+      const r = curriculum4.getBoundingClientRect();
+      if (r.top <= innerHeight * 0.45 && r.bottom > innerHeight * 0.45) {
+        current = 11; // still Automations
+      }
+    }
+    navProgress.textContent = String(current).padStart(2, '0') + ' / 13';
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+/* Number counters */
+(function(){
+  const counters = document.querySelectorAll('.counter-target');
+  const animated = new WeakSet();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !animated.has(e.target)) {
+        animated.add(e.target);
+        const el = e.target;
+        const target = parseInt(el.dataset.target, 10);
+        const start = performance.now();
+        const dur = 1600;
+        function step(now){
+          const t = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(target * eased);
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => io.observe(el));
+})();
+
+/* Curve draw on entry */
+(function(){
+  const dim = document.getElementById('curve-dim');
+  const topo = document.getElementById('curve-topo');
+  if (!dim || !topo) return;
+  const wrap = dim.closest('.channel-chart');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        dim.style.strokeDashoffset = '0';
+        topo.style.strokeDashoffset = '0';
+        io.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  io.observe(wrap);
+})();
+
+/* Horizontal scroll-jack — supports multiple .horizontal-wrap sections.
+   Slides with [data-skip-dot] act as spacers (entry/exit transitions) and
+   don't get a dot in the progress indicator. */
+(function(){
+  const wraps = document.querySelectorAll('.horizontal-wrap');
+  wraps.forEach(wrap => {
+    const track = wrap.querySelector('.horizontal-track');
+    if (!track) return;
+    const dotSets = wrap.querySelectorAll('.h-progress');
+    const allSlides = wrap.querySelectorAll('.h-slide');
+    const numSlides = allSlides.length;
+    if (numSlides < 2) return;
+
+    const dotMap = [];
+    let dotCounter = 0;
+    allSlides.forEach(s => {
+      dotMap.push(s.hasAttribute('data-skip-dot') ? -1 : dotCounter++);
+    });
+
+    function update(){
+      const r = wrap.getBoundingClientRect();
+      const total = wrap.offsetHeight - innerHeight;
+      if (total <= 0) return;
+      const passed = -r.top;
+      const t = Math.max(0, Math.min(1, passed / total));
+      const maxX = -((numSlides - 1) * innerWidth);
+      track.style.transform = `translateX(${t * maxX}px)`;
+
+      const slideIdx = Math.min(numSlides - 1, Math.floor(t * (numSlides - 0.001)));
+      const activeDot = dotMap[slideIdx];
+      dotSets.forEach(dotSet => {
+        dotSet.querySelectorAll('.h-progress__dot').forEach((d, i) => {
+          d.classList.toggle('active', i === activeDot);
+        });
+      });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+})();
+
+/* Intro canvas — v1 landing flow field (Perlin particles, dark) */
+(function(){
+  const canvas = document.getElementById('intro-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let particles = [];
+  let mouseX = 0.5, mouseY = 0.5;
+  let t = 0;
+
+  function hash(x, y){
+    const s = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+    return s - Math.floor(s);
+  }
+  function smooth(t){ return t * t * (3 - 2 * t); }
+  function noise2D(x, y){
+    const xi = Math.floor(x), yi = Math.floor(y);
+    const xf = x - xi, yf = y - yi;
+    const tl = hash(xi, yi);
+    const tr = hash(xi + 1, yi);
+    const bl = hash(xi, yi + 1);
+    const br = hash(xi + 1, yi + 1);
+    const u = smooth(xf), v = smooth(yf);
+    return (tl * (1 - u) + tr * u) * (1 - v) + (bl * (1 - u) + br * u) * v;
+  }
+
+  function resize(){
+    const parent = canvas.parentElement;
+    const rect = parent.getBoundingClientRect();
+    const nw = Math.max(rect.width, parent.offsetWidth);
+    const nh = Math.max(rect.height, parent.offsetHeight);
+    if (Math.abs(nw - W) < 2 && Math.abs(nh - H) < 2) return;
+    W = nw; H = nh;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initParticles();
+  }
+
+  function initParticles(){
+    const count = Math.floor((W * H) / 4500);
+    particles = [];
+    for (let i = 0; i < count; i++){
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        px: 0, py: 0,
+        v: 0.4 + Math.random() * 0.8,
+        life: Math.random() * 400,
+        maxLife: 300 + Math.random() * 500,
+        hue: Math.random() < 0.7 ? 'coral' : 'cream'
+      });
+    }
+  }
+
+  function step(){
+    t += 0.002;
+    // soft trail
+    ctx.fillStyle = 'rgba(26, 26, 26, 0.06)';
+    ctx.fillRect(0, 0, W, H);
+
+    particles.forEach(p => {
+      p.px = p.x;
+      p.py = p.y;
+      const nx = p.x * 0.0025;
+      const ny = p.y * 0.0025;
+      const n = noise2D(nx + t, ny + t * 0.5);
+      const angle = n * Math.PI * 4 + Math.atan2(mouseY * H - p.y, mouseX * W - p.x) * 0.05;
+      p.x += Math.cos(angle) * p.v;
+      p.y += Math.sin(angle) * p.v;
+      p.life++;
+      if (p.life > p.maxLife || p.x < -10 || p.x > W + 10 || p.y < -10 || p.y > H + 10){
+        p.x = Math.random() * W;
+        p.y = Math.random() * H;
+        p.px = p.x; p.py = p.y;
+        p.life = 0;
+      }
+      ctx.beginPath();
+      ctx.moveTo(p.px, p.py);
+      ctx.lineTo(p.x, p.y);
+      const lifeT = p.life / p.maxLife;
+      const alpha = Math.min(0.8, (1 - Math.abs(lifeT - 0.5) * 2) * 0.9);
+      if (p.hue === 'coral') {
+        ctx.strokeStyle = `rgba(204, 124, 94, ${alpha * 0.7})`;
+      } else {
+        ctx.strokeStyle = `rgba(242, 237, 231, ${alpha * 0.2})`;
+      }
+      ctx.lineWidth = 0.6;
+      ctx.stroke();
+    });
+
+    requestAnimationFrame(step);
+  }
+
+  document.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    mouseX = (e.clientX - rect.left) / rect.width;
+    mouseY = (e.clientY - rect.top) / rect.height;
+  });
+
+  window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas.parentElement);
+  resize();
+  ctx.fillStyle = '#1A1A1A';
+  ctx.fillRect(0, 0, W, H);
+  step();
+})();
+
+/* Scramble text effect (on intro meta and ticker) */
+(function(){
+  const chars = '!<>-_\\/[]{}—=+*^?#%$@&·▢◇';
+  function scramble(el, finalText, duration){
+    const len = finalText.length;
+    const start = performance.now();
+    function frame(now){
+      const progress = Math.min(1, (now - start)/duration);
+      let out = '';
+      for (let i = 0; i < len; i++){
+        const charProg = (progress*len - i) / 2;
+        if (charProg >= 1) out += finalText[i];
+        else if (charProg > 0) out += chars[Math.floor(Math.random()*chars.length)];
+        else out += ' ';
+      }
+      el.textContent = out;
+      if (progress < 1) requestAnimationFrame(frame);
+      else el.textContent = finalText;
+    }
+    requestAnimationFrame(frame);
+  }
+  // Run all scramble elements with staggered delays — wait until the gate is unlocked
+  const items = document.querySelectorAll('.scramble');
+  items.forEach(el => {
+    const final = el.getAttribute('data-text') || el.textContent;
+    el.textContent = '';
+  });
+  window.__topoReady(() => {
+    items.forEach((el, i) => {
+      const final = el.getAttribute('data-text') || el.textContent;
+      setTimeout(() => scramble(el, final, 900 + i*120), 3200 + i*180);
+    });
+  });
+})();
+
+/* Typewriter — subtitle */
+(function(){
+  const el = document.querySelector('.s-intro__sub.typewriter');
+  if (!el) return;
+  const text = el.getAttribute('data-text') || '';
+  el.classList.add('typing');
+  window.__topoReady(() => {
+    let i = 0;
+    setTimeout(() => {
+      const tick = () => {
+        if (i >= text.length){
+          el.classList.remove('typing');
+          el.classList.add('done');
+          return;
+        }
+        el.textContent += text[i++];
+        const ch = text[i-1];
+        const delay = ch === '.' || ch === ',' ? 60 : (ch === ' ' ? 18 : 20 + Math.random()*10);
+        setTimeout(tick, delay);
+      };
+      tick();
+    }, 4900);
+  });
+})();
+
+/* Close canvas — dark Perlin flow field (epic close) */
+(function(){
+  const canvas = document.getElementById('close-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W=0, H=0, dpr=Math.min(devicePixelRatio||1, 2);
+  let particles = [];
+  let t = 0;
+
+  function hash(x,y){ const s=Math.sin(x*12.9898+y*78.233)*43758.5453; return s-Math.floor(s); }
+  function sm(v){ return v*v*(3-2*v); }
+  function n2(x,y){
+    const xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi;
+    const tl=hash(xi,yi), tr=hash(xi+1,yi), bl=hash(xi,yi+1), br=hash(xi+1,yi+1);
+    const u=sm(xf), v=sm(yf);
+    return (tl*(1-u)+tr*u)*(1-v) + (bl*(1-u)+br*u)*v;
+  }
+
+  function resize(){
+    const p = canvas.parentElement;
+    const r = p.getBoundingClientRect();
+    const nw = Math.max(r.width, p.offsetWidth);
+    const nh = Math.max(r.height, p.offsetHeight);
+    if (Math.abs(nw-W)<2 && Math.abs(nh-H)<2) return;
+    W = nw; H = nh;
+    canvas.width = W*dpr; canvas.height = H*dpr;
+    canvas.style.width = W+'px'; canvas.style.height = H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    initParticles();
+    ctx.fillStyle = '#1E1E1E';
+    ctx.fillRect(0,0,W,H);
+  }
+  function initParticles(){
+    const count = Math.floor((W*H)/4500);
+    particles = [];
+    for (let i=0; i<count; i++){
+      particles.push({
+        x: Math.random()*W, y: Math.random()*H,
+        px: 0, py: 0,
+        v: 0.4 + Math.random()*0.8,
+        life: Math.random()*400,
+        maxLife: 300 + Math.random()*500,
+        hue: Math.random() < 0.7 ? 'coral' : 'cream'
+      });
+    }
+  }
+  function step(){
+    t += 0.002;
+    ctx.fillStyle = 'rgba(30, 30, 30, 0.06)';
+    ctx.fillRect(0,0,W,H);
+    particles.forEach(p => {
+      p.px = p.x; p.py = p.y;
+      const n = n2(p.x*0.0025 + t, p.y*0.0025 + t*0.5);
+      const angle = n*Math.PI*4;
+      p.x += Math.cos(angle)*p.v;
+      p.y += Math.sin(angle)*p.v;
+      p.life++;
+      if (p.life > p.maxLife || p.x < -10 || p.x > W+10 || p.y < -10 || p.y > H+10){
+        p.x = Math.random()*W; p.y = Math.random()*H; p.px=p.x; p.py=p.y; p.life=0;
+      }
+      const lifeT = p.life/p.maxLife;
+      const alpha = Math.min(0.8, (1 - Math.abs(lifeT - 0.5)*2) * 0.9);
+      ctx.beginPath();
+      ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y);
+      if (p.hue === 'coral') ctx.strokeStyle = `rgba(204, 124, 94, ${alpha*0.7})`;
+      else ctx.strokeStyle = `rgba(242, 237, 231, ${alpha*0.2})`;
+      ctx.lineWidth = 0.6;
+      ctx.stroke();
+    });
+    requestAnimationFrame(step);
+  }
+  window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas.parentElement);
+  resize();
+  step();
+})();
+
+/* Matryoshka hover linking — layer row ↔ concentric square */
+(function(){
+  const rows = document.querySelectorAll('.layer-row[data-layer]');
+  const rings = document.querySelectorAll('.matryoshka-ring[data-layer]');
+  const tags = document.querySelectorAll('.matryoshka-tag[data-tag]');
+  if (rows.length === 0) return;
+
+  function setActive(layer){
+    rows.forEach(r => r.classList.toggle('is-active', r.dataset.layer === layer));
+    rings.forEach(r => r.classList.toggle('is-active', r.dataset.layer === layer));
+    tags.forEach(t => t.classList.toggle('is-active', t.dataset.tag === layer));
+  }
+  function clearActive(){
+    rows.forEach(r => r.classList.remove('is-active'));
+    rings.forEach(r => r.classList.remove('is-active'));
+    tags.forEach(t => t.classList.remove('is-active'));
+  }
+
+  [...rows, ...rings].forEach(el => {
+    el.addEventListener('mouseenter', () => setActive(el.dataset.layer));
+    el.addEventListener('mouseleave', clearActive);
+  });
+})();
+
+/* Synthesis scroll-driven radial reveal — cream disc grows from centre.
+   Also swaps nav theme from dark→light as the disc takes over. */
+(function(){
+  const synth = document.getElementById('synthesis');
+  if (!synth) return;
+  const mask = synth.querySelector('.synthesis__mask');
+  if (!mask) return;
+
+  function update(){
+    const r = synth.getBoundingClientRect();
+    const total = synth.offsetHeight - innerHeight;
+    if (total <= 0){
+      mask.style.setProperty('--mask-r', '0px');
+      return;
+    }
+    const passed = -r.top;
+    const t = Math.max(0, Math.min(1, passed / total));
+    // Start growing the disc at 35% scroll, full reveal by 100%
+    const reveal = Math.max(0, (t - 0.35) / 0.65);
+    const eased = reveal * reveal * (3 - 2 * reveal);
+    const maxR = Math.hypot(innerWidth, innerHeight) * 0.6;
+    mask.style.setProperty('--mask-r', `${eased * maxR}px`);
+
+    // While inside the synthesis viewport zone, the disc decides the
+    // nav theme. Override the global dark-zone toggle so the nav
+    // matches the visible foreground.
+    if (r.top < innerHeight && r.bottom > 0) {
+      document.body.classList.toggle('in-dark', reveal < 0.5);
+    }
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+
+/* Synthesis canvas — subtle dark Perlin field (lighter than intro) */
+(function(){
+  const canvas = document.getElementById('synth-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W=0, H=0, dpr=Math.min(devicePixelRatio||1, 2);
+  let particles = [];
+  let t = 0;
+  function hash(x,y){ const s=Math.sin(x*12.9898+y*78.233)*43758.5453; return s-Math.floor(s); }
+  function sm(v){ return v*v*(3-2*v); }
+  function n2(x,y){
+    const xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi;
+    const tl=hash(xi,yi), tr=hash(xi+1,yi), bl=hash(xi,yi+1), br=hash(xi+1,yi+1);
+    const u=sm(xf), v=sm(yf);
+    return (tl*(1-u)+tr*u)*(1-v) + (bl*(1-u)+br*u)*v;
+  }
+  function resize(){
+    const p = canvas.parentElement;
+    const r = p.getBoundingClientRect();
+    const nw = Math.max(r.width, p.offsetWidth);
+    const nh = Math.max(r.height, p.offsetHeight);
+    if (Math.abs(nw-W)<2 && Math.abs(nh-H)<2) return;
+    W = nw; H = nh;
+    canvas.width = W*dpr; canvas.height = H*dpr;
+    canvas.style.width = W+'px'; canvas.style.height = H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    particles = [];
+    const count = Math.floor((W*H)/6500);
+    for (let i=0; i<count; i++){
+      particles.push({
+        x: Math.random()*W, y: Math.random()*H, px:0, py:0,
+        v: 0.3 + Math.random()*0.6, life: Math.random()*400, maxLife: 400 + Math.random()*400
+      });
+    }
+    ctx.fillStyle = '#1A1A1A';
+    ctx.fillRect(0,0,W,H);
+  }
+  function step(){
+    t += 0.0015;
+    ctx.fillStyle = 'rgba(26, 26, 26, 0.08)';
+    ctx.fillRect(0,0,W,H);
+    particles.forEach(p => {
+      p.px = p.x; p.py = p.y;
+      const n = n2(p.x*0.0022 + t, p.y*0.0022 + t*0.4);
+      const angle = n*Math.PI*4;
+      p.x += Math.cos(angle)*p.v;
+      p.y += Math.sin(angle)*p.v;
+      p.life++;
+      if (p.life > p.maxLife || p.x < -10 || p.x > W+10 || p.y < -10 || p.y > H+10){
+        p.x = Math.random()*W; p.y = Math.random()*H; p.px=p.x; p.py=p.y; p.life=0;
+      }
+      const lifeT = p.life/p.maxLife;
+      const alpha = Math.min(0.6, (1 - Math.abs(lifeT - 0.5)*2) * 0.7);
+      ctx.beginPath();
+      ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y);
+      ctx.strokeStyle = `rgba(204, 124, 94, ${alpha*0.45})`;
+      ctx.lineWidth = 0.5;
+      ctx.stroke();
+    });
+    requestAnimationFrame(step);
+  }
+  window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas.parentElement);
+  resize();
+  step();
+})();
+
+</script>
+
+</body>
+</html>
